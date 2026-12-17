@@ -1,0 +1,1039 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>document.documentElement.setAttribute("data-theme","dark")</script>
+<title>出任務數據儀表板</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&family=Noto+Sans+TC:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg:        #EBEEF3;
+    --surface:   #FFFFFF;
+    --surface-2: #EBEEF3;
+    --line:      #D3D7E0;
+    --line-2:    #B4B8C1;
+    --text:      #00112A;
+    --text-dim:  #2C3659;
+    --text-mute: #636E82;
+
+    --red:      #D5254F;
+    --red-bg:   rgba(213,37,79,0.08);
+    --blue:     #2770E7;
+    --blue-bg:  rgba(39,112,231,0.08);
+    --purple:   #9B3FC2;
+    --purple-bg:rgba(155,63,194,0.08);
+    --green:    #1F7A22;
+    --green-bg: rgba(31,122,34,0.08);
+    --orange:   #B85315;
+    --orange-bg:rgba(184,83,21,0.08);
+
+    --shadow: 0 1px 2px rgba(0,17,42,0.06), 0 20px 44px -20px rgba(0,17,42,0.28);
+    --radius: 14px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:        #000C1F;
+      --surface:   #00112A;
+      --surface-2: #141F3D;
+      --line:      #2C3659;
+      --line-2:    #3E4A70;
+      --text:      #EBEEF3;
+      --text-dim:  #B4B8C1;
+      --text-mute: #7C85A0;
+
+      --red:      #FC6D88;
+      --red-bg:   rgba(252,109,136,0.12);
+      --blue:     #5B9BF5;
+      --blue-bg:  rgba(91,155,245,0.12);
+      --purple:   #CF59ED;
+      --purple-bg:rgba(207,89,237,0.14);
+      --green:    #5FCB63;
+      --green-bg: rgba(95,203,99,0.12);
+      --orange:   #FC9A5C;
+      --orange-bg:rgba(252,124,50,0.14);
+
+      --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 24px 48px -20px rgba(0,0,0,0.6);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:        #000C1F;
+    --surface:   #00112A;
+    --surface-2: #141F3D;
+    --line:      #2C3659;
+    --line-2:    #3E4A70;
+    --text:      #EBEEF3;
+    --text-dim:  #B4B8C1;
+    --text-mute: #7C85A0;
+
+    --red:      #FC6D88;
+    --red-bg:   rgba(252,109,136,0.12);
+    --blue:     #5B9BF5;
+    --blue-bg:  rgba(91,155,245,0.12);
+    --purple:   #CF59ED;
+    --purple-bg:rgba(207,89,237,0.14);
+    --green:    #5FCB63;
+    --green-bg: rgba(95,203,99,0.12);
+    --orange:   #FC9A5C;
+    --orange-bg:rgba(252,124,50,0.14);
+
+    --shadow: 0 1px 2px rgba(0,0,0,0.4), 0 24px 48px -20px rgba(0,0,0,0.6);
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Geist', 'Noto Sans TC', 'PingFang TC', 'Microsoft JhengHei', -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-feature-settings: "tnum" 1;
+  }
+  .mono { font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; font-variant-numeric: tabular-nums; }
+  h1, h2, h3 { font-family: 'Geist', 'Noto Serif TC', 'Noto Serif', serif; text-wrap: balance; margin: 0; }
+  a { color: inherit; }
+  ::selection { background: var(--red); color: #fff; }
+
+  .shell { max-width: 1180px; margin: 0 auto; padding: 56px 24px 80px; }
+
+  /* ── Masthead ─────────────────────────────────────────── */
+  .eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase; color: var(--red);
+    margin-bottom: 18px;
+  }
+  .eyebrow::before { content: ''; width: 22px; height: 1px; background: var(--red); }
+
+  .masthead h1 { font-size: clamp(30px, 4.2vw, 44px); font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+  .masthead p.sub {
+    max-width: 640px; margin: 18px 0 0; font-size: 16px; line-height: 1.75; color: var(--text-dim);
+  }
+
+  .meta-row {
+    display: flex; flex-wrap: wrap; gap: 10px;
+    margin-top: 28px; padding-top: 24px; border-top: 1px solid var(--line);
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12.5px; font-weight: 500; color: var(--text-dim);
+    background: var(--surface); border: 1px solid var(--line);
+    padding: 7px 13px; border-radius: 999px;
+  }
+  .chip b { color: var(--text); font-weight: 600; }
+  .chip .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--red); flex-shrink: 0; }
+
+  /* ── Narrative strip ────────────────────────────────────── */
+  .narrative {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line); border-radius: var(--radius);
+    overflow: hidden;
+    margin-top: 44px;
+  }
+  .narrative .cell { background: var(--surface); padding: 22px 24px; }
+  .narrative .cell h3 {
+    font-family: 'Geist', 'Noto Sans TC', sans-serif; font-size: 13px; font-weight: 700;
+    color: var(--red); margin-bottom: 8px;
+  }
+  .narrative .cell p { margin: 0; font-size: 13.5px; line-height: 1.75; color: var(--text-dim); }
+
+  @media (max-width: 760px) {
+    .narrative { grid-template-columns: 1fr; }
+  }
+
+  /* ── Device frame (fixed dark — a screenshot of the live tool, theme-independent by design) ── */
+  .frame-wrap { margin-top: 52px; }
+  .frame-caption {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 12px; font-size: 12px; color: var(--text-mute);
+  }
+  .frame-caption .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; font-size: 11px; font-weight: 600;
+    color: var(--green); background: var(--green-bg); border: 1px solid var(--green);
+    border-radius: 999px; padding: 4px 10px;
+  }
+  .frame-caption .badge .ping { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
+
+  .device {
+    background: #000C1F;
+    border-radius: 16px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    border: 1px solid #0A1730;
+  }
+  .device-bar {
+    display: flex; align-items: center; gap: 14px;
+    padding: 11px 16px; background: #060E20; border-bottom: 1px solid #131F3B;
+  }
+  .device-bar .dots { display: flex; gap: 7px; flex-shrink: 0; }
+  .device-bar .dots span { width: 11px; height: 11px; border-radius: 50%; display: block; }
+  .device-bar .dots span:nth-child(1) { background: #FC6D88; }
+  .device-bar .dots span:nth-child(2) { background: #FBB100; }
+  .device-bar .dots span:nth-child(3) { background: #5FCB63; }
+  .device-bar .url {
+    flex: 1; font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; font-size: 11.5px; color: #7C85A0;
+    background: #0A1730; border-radius: 6px; padding: 5px 12px; text-align: center;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .device-body { padding: 22px 22px 26px; color: #EBEEF3; }
+
+  /* ── inside the device: dashboard replica (fixed dark tokens) ── */
+  .df-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
+  .df-brand { display: flex; align-items: center; gap: 10px; }
+  .df-brand .mark { font-size: 20px; }
+  .df-brand h4 { margin: 0; font-size: 15px; font-weight: 700; color: #fff; font-family: 'Geist', 'Noto Sans TC', sans-serif; }
+  .df-brand p { margin: 1px 0 0; font-size: 11px; color: #7C85A0; font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; }
+  .df-status {
+    font-size: 11px; font-weight: 600; color: #5FCB63; background: rgba(95,203,99,0.12);
+    border: 1px solid rgba(95,203,99,0.4); border-radius: 999px; padding: 5px 12px;
+    font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums;
+  }
+
+  .df-filter {
+    display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px;
+    background: #00112A; border: 1px solid #2C3659; border-radius: 12px;
+    padding: 16px 18px; margin-bottom: 20px;
+  }
+  .df-filter .field label { display: block; font-size: 11px; color: #7C85A0; margin-bottom: 5px; font-weight: 500; }
+  .df-filter .field input.box {
+    height: 36px; display: flex; align-items: center; background: #141F3D; border: 1px solid #3E4A70;
+    border-radius: 8px; padding: 0 12px; font-size: 12.5px; color: #EBEEF3; font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums;
+    color-scheme: dark; outline: none; transition: border-color 0.12s ease;
+  }
+  .df-filter .field input.box:hover { border-color: #4E5C8C; }
+  .df-filter .field input.box:focus-visible { border-color: #5B9BF5; box-shadow: 0 0 0 3px rgba(91,155,245,0.25); }
+  .df-filter .field input.box::-webkit-calendar-picker-indicator { filter: none; opacity: .9; cursor: pointer; }
+  .df-filter .ranges { display: flex; gap: 6px; }
+  .df-filter .ranges button {
+    height: 36px; display: flex; align-items: center; padding: 0 12px; border-radius: 8px;
+    font-size: 12px; border: 1px solid #3E4A70; color: #7C85A0; background: transparent;
+    font-family: 'Geist', 'Noto Sans TC', sans-serif; cursor: pointer; transition: border-color 0.12s ease, color 0.12s ease, background 0.12s ease;
+  }
+  .df-filter .ranges button:hover { border-color: #5B9BF5; color: #B4C7ED; }
+  .df-filter .ranges button:focus-visible { outline: 2px solid #5B9BF5; outline-offset: 1px; }
+  .df-filter .ranges button.active { background: rgba(39,112,231,0.16); border-color: #5B9BF5; color: #93BAFA; }
+  .df-filter .go {
+    height: 36px; padding: 0 18px; border-radius: 8px; background: #2770E7; color: #fff; border: none;
+    font-size: 12.5px; font-weight: 600; display: flex; align-items: center; cursor: pointer;
+    font-family: 'Geist', 'Noto Sans TC', sans-serif; transition: background 0.12s ease, opacity 0.12s ease;
+  }
+  .df-filter .go:hover { background: #3C82F0; }
+  .df-filter .go:focus-visible { outline: 2px solid #93BAFA; outline-offset: 2px; }
+  .df-filter .go:disabled { opacity: 0.6; cursor: default; }
+
+  .df-kpis { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; margin-bottom: 20px; }
+  @media (max-width: 900px) { .df-kpis { grid-template-columns: repeat(3, 1fr); } }
+  @media (max-width: 560px) { .df-kpis { grid-template-columns: repeat(2, 1fr); } }
+  .df-kpi { background: #00112A; border: 1px solid #2C3659; border-radius: 12px; padding: 16px; }
+  .df-kpi .label { font-size: 11px; color: #7C85A0; font-weight: 500; margin-bottom: 6px; }
+  .df-kpi .value { font-size: 22px; font-weight: 700; font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; }
+  .df-kpi .sub { font-size: 10.5px; color: #7C85A0; margin-top: 4px; font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; }
+
+  .df-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  @media (max-width: 900px) { .df-grid2 { grid-template-columns: 1fr; } }
+  .df-card { background: #00112A; border: 1px solid #2C3659; border-radius: 12px; padding: 18px; }
+  .df-card .card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 3px; }
+  .df-card h5 { margin: 0; font-size: 13px; font-weight: 700; color: #EBEEF3; font-family: 'Geist', 'Noto Sans TC', sans-serif; }
+  .df-card .card-sub { font-size: 11px; color: #7C85A0; margin: 0 0 14px; }
+  .df-card .rate-pair { display: flex; gap: 16px; }
+  .df-card .rate-pair div { display: flex; flex-direction: column; align-items: flex-end; }
+  .df-card .rate-pair span.k { font-size: 10.5px; color: #7C85A0; }
+  .df-card .rate-pair span.v { font-size: 16px; font-weight: 700; font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; }
+
+  .df-full { margin-bottom: 14px; }
+  .df-table-wrap { overflow-x: auto; }
+  table.df-table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+  table.df-table th {
+    text-align: right; font-size: 10.5px; font-weight: 600; color: #7C85A0;
+    padding: 8px 10px; border-bottom: 1px solid #2C3659; white-space: nowrap;
+  }
+  table.df-table th:first-child, table.df-table td:first-child { text-align: left; }
+  table.df-table td { text-align: right; padding: 9px 10px; border-bottom: 1px solid #141F3D; font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  table.df-table td:first-child { font-family: 'Geist', 'Noto Sans TC', sans-serif; }
+  table.df-table tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .df-legend-note { display: flex; flex-wrap: wrap; gap: 16px; font-size: 10.5px; color: #7C85A0; margin-bottom: 12px; }
+  .df-legend-note b { color: #B4B8C1; font-weight: 600; }
+
+  .df-cohort-row { display: flex; align-items: center; gap: 10px; padding: 5px 0; }
+  .df-cohort-row .m { width: 62px; flex-shrink: 0; font-size: 11px; font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; color: #B4B8C1; }
+  .df-cohort-row .n { width: 52px; flex-shrink: 0; text-align: right; font-size: 12.5px; font-weight: 700; font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; }
+  .df-cohort-row .bar-track { flex: 1; height: 22px; background: rgba(255,255,255,0.05); border-radius: 5px; overflow: hidden; }
+  .df-cohort-row .bar-fill { height: 100%; display: flex; align-items: center; padding-left: 8px; border-radius: 5px; }
+  .df-cohort-row .bar-fill span { font-size: 10.5px; font-weight: 700; color: #041018; font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; }
+  .df-cohort-row .drop { width: 70px; flex-shrink: 0; text-align: right; font-size: 11px; }
+  .df-cohort-row .drop b { color: #FC6D88; font-weight: 700; }
+
+  .df-two-col { display: grid; grid-template-columns: 1fr 1.1fr; gap: 14px; }
+  @media (max-width: 900px) { .df-two-col { grid-template-columns: 1fr; } }
+  .df-donut-wrap { display: flex; align-items: center; gap: 22px; }
+  .df-donut { width: 132px; height: 132px; border-radius: 50%; flex-shrink: 0; }
+  .df-donut-legend { font-size: 11px; color: #B4B8C1; display: flex; flex-direction: column; gap: 7px; flex: 1; }
+  .df-donut-legend .row { display: flex; align-items: center; gap: 8px; }
+  .df-donut-legend .sw { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+  .df-donut-legend .pct { margin-left: auto; font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; color: #7C85A0; }
+
+  .df-chart-box { position: relative; width: 100%; }
+  .df-chart-box canvas { cursor: crosshair; }
+  .df-footer-note { text-align: center; font-size: 10.5px; color: #3E4A70; margin-top: 18px; font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; }
+
+  .chart-tooltip {
+    position: absolute; z-index: 5; pointer-events: none;
+    min-width: 138px;
+    background: #060E20; border: 1px solid #2C3659; border-radius: 8px;
+    padding: 9px 11px; box-shadow: 0 10px 24px -8px rgba(0,0,0,0.65);
+    display: none; opacity: 0; transition: opacity 0.1s ease;
+  }
+  @media (prefers-reduced-motion: reduce) { .chart-tooltip { transition: none; } }
+  .chart-tooltip.show { display: block; opacity: 1; }
+  .chart-tooltip .tt-date {
+    font-family: 'Geist', 'Noto Sans TC', sans-serif; font-weight: 700; font-size: 11px; color: #B4B8C1;
+    margin-bottom: 6px; padding-bottom: 6px; border-bottom: 1px solid #2C3659;
+  }
+  .chart-tooltip .tt-row {
+    display: flex; align-items: center; gap: 6px; padding: 2px 0;
+    font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; font-size: 11px; color: #EBEEF3; white-space: nowrap;
+  }
+  .chart-tooltip .tt-row .tt-sw { width: 8px; height: 8px; border-radius: 2px; flex-shrink: 0; }
+  .chart-tooltip .tt-row .tt-name { color: #B4B8C1; }
+  .chart-tooltip .tt-row b { margin-left: auto; font-weight: 600; padding-left: 10px; }
+
+  .sim-flag {
+    display: flex; align-items: flex-start; gap: 10px;
+    margin-top: 16px; padding: 13px 16px; border-radius: 10px;
+    background: var(--orange-bg); border: 1px solid var(--orange);
+    font-size: 12.5px; line-height: 1.65; color: var(--text-dim);
+  }
+  .sim-flag b { color: var(--orange); }
+
+  /* ── Footer ─────────────────────────────────────────────── */
+  .foot {
+    margin-top: 56px; padding-top: 32px; border-top: 1px solid var(--line);
+    display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px;
+  }
+  .foot { grid-template-columns: 1fr; }
+  @media (max-width: 760px) { .foot { grid-template-columns: 1fr; gap: 28px; } }
+  .foot h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 10px; font-family: 'Geist', 'Noto Sans TC', sans-serif; }
+  .foot ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .foot li { font-size: 13.5px; line-height: 1.7; color: var(--text-dim); padding-left: 16px; position: relative; }
+  .foot li::before { content: '—'; position: absolute; left: 0; color: var(--line-2); }
+
+  .foot-note-wrap {
+    grid-column: 1 / -1;
+    margin-top: 8px;
+    overflow-x: auto;
+  }
+  .foot-note-wrap p.small {
+    font-size: 12px; color: var(--text-mute); line-height: 1.7; margin: 0;
+    white-space: nowrap;
+  }
+
+  /* ── mobile (12/14) ── */
+  @media (max-width: 600px) {
+    .shell { padding: 22px 12px 36px; }
+    .eyebrow { font-size: 10px; letter-spacing: .08em; margin-bottom: 12px; }
+    .eyebrow::before { width: 14px; }
+    .masthead h1 { font-size: 24px; }
+    .masthead p.sub { font-size: 14px; line-height: 1.7; margin-top: 12px; }
+    .meta-row { gap: 6px; margin-top: 18px; padding-top: 16px; }
+    .chip { font-size: 11.5px; padding: 5px 10px; }
+    .frame-wrap { margin-top: 28px; }
+    .device { border-radius: 12px; }
+    .device-bar { padding: 9px 12px; gap: 10px; }
+    .device-bar .dots span { width: 8px; height: 8px; }
+    .device-body { padding: 14px 10px 18px; }
+    .df-header { margin-bottom: 14px; }
+    .df-filter { padding: 12px; gap: 10px; }
+    .df-filter .field { flex: 1 1 calc(50% - 5px); min-width: 0; }
+    .df-filter .field input.box { display: block; width: 100%; min-width: 0; max-width: 100%; box-sizing: border-box; -webkit-appearance: none; appearance: none; padding: 0 8px; font-size: 13px; text-align: left; }
+    .df-filter .field input.box::-webkit-date-and-time-value { text-align: left; margin: 0; }
+    .df-filter .ranges { flex: 1 1 100%; }
+    .df-filter .ranges button { flex: 1; justify-content: center; padding: 0 6px; }
+    .df-filter .go { flex: 1 1 100%; justify-content: center; }
+    .df-grid2 > *, .df-two-col > * { min-width: 0; }
+    .df-kpis { gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .foot { grid-template-columns: minmax(0, 1fr); }
+    .foot > *, .frame-wrap, .masthead { min-width: 0; }
+    .foot-note-wrap p.small, .foot-note-wrap p.small * { white-space: normal !important; }
+    .df-kpi { padding: 12px; }
+    .df-kpi .value { font-size: 18px; }
+    .df-card { padding: 14px 12px; }
+    .df-card .card-head { flex-wrap: wrap; }
+    .df-card .rate-pair { width: 100%; justify-content: flex-start; gap: 20px; }
+    .df-card .rate-pair div { align-items: flex-start; }
+    .df-donut-wrap { flex-direction: column; align-items: stretch; gap: 16px; }
+    .df-donut { margin: 0 auto; width: 120px; height: 120px; }
+    .df-cohort-row { gap: 6px; }
+    .df-cohort-row .m { width: 48px; font-size: 10.5px; }
+    .df-cohort-row .n { width: 42px; font-size: 11.5px; }
+    .df-cohort-row .drop { width: 50px; font-size: 10.5px; }
+    .sim-flag { font-size: 12px; padding: 11px 12px; }
+    .foot { margin-top: 32px; padding-top: 22px; }
+    .foot li { font-size: 13px; }
+    .foot-note-wrap p.small { white-space: normal; }
+  }
+</style>
+
+<div class="shell">
+
+  <div class="masthead">
+    <div class="eyebrow">Product Analytics · 內部工具設計與開發</div>
+    <h1>出任務數據儀表板</h1>
+    <p class="sub">
+      一個打通站內交易資料庫（MariaDB）與 GA4 流量數據的即時互動儀表板，
+      讓產品與營運團隊不必等月報，自己選日期就能回答「這段期間流量與成交發生了什麼事」。
+    </p>
+    <div class="meta-row">
+      <span class="chip"><span class="dot"></span>角色 <b>資料分析・儀表板設計與開發</b></span>
+      <span class="chip">技術 <b>Flask · MariaDB · GA4 Reporting API</b></span>
+      <span class="chip">週期 <b>2026 Q3</b></span>
+      <span class="chip">狀態 <b>內部使用中</b></span>
+    </div>
+  </div>
+
+  <div class="frame-wrap">
+    <div class="frame-caption">
+      <span>實際工具畫面重建</span>
+      <span class="badge"><span class="ping"></span>GA4 已連線</span>
+    </div>
+
+    <div class="device">
+      <div class="device-bar">
+        <div class="dots"><span></span><span></span><span></span></div>
+      </div>
+      <div class="device-body">
+
+        <div class="df-header">
+          <div class="df-brand">
+            <span class="mark">📊</span>
+            <div>
+              <h4>出任務數據儀表板</h4>
+              <p>SQL + GA4 Reporting API</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="df-filter">
+          <div class="field"><label for="startDateInput">開始日期</label><input type="date" id="startDateInput" class="box" value="2026-07-27" min="2025-01-01" max="2026-08-25"></div>
+          <div class="field"><label for="endDateInput">結束日期</label><input type="date" id="endDateInput" class="box" value="2026-08-25" min="2025-01-01" max="2026-08-25"></div>
+          <button type="button" class="go" id="applyBtn">查詢更新</button>
+          <div class="ranges">
+            <button type="button" data-days="7">近 7 天</button>
+            <button type="button" data-days="30" class="active">近 30 天</button>
+            <button type="button" data-days="90">近 90 天</button>
+          </div>
+        </div>
+
+        <div class="df-kpis">
+          <div class="df-kpi"><div class="label">總提案投遞數</div><div class="value" id="kpiProposals" style="color:#EBEEF3">12,847</div><div class="sub" id="kpiProposalsSub">諮詢 912 · 提案 11,935</div></div>
+          <div class="df-kpi"><div class="label">開啟對話數</div><div class="value" id="kpiChats" style="color:#5B9BF5">2,319</div><div class="sub">SQL 來源</div></div>
+          <div class="df-kpi"><div class="label">成交數</div><div class="value" id="kpiDeals" style="color:#5FCB63">88</div><div class="sub">SQL 來源</div></div>
+          <div class="df-kpi"><div class="label">提案轉換率</div><div class="value" id="kpiRate" style="color:#FBB100">3.79%</div><div class="sub">成交 / 開啟對話</div></div>
+          <div class="df-kpi"><div class="label">工作階段數</div><div class="value" id="kpiSessions" style="color:#CF59ED">281,363</div><div class="sub">GA4 來源</div></div>
+          <div class="df-kpi"><div class="label">使用者數</div><div class="value" id="kpiUsers" style="color:#22D3EE">225,121</div><div class="sub">GA4 來源</div></div>
+        </div>
+
+        <div class="df-grid2">
+          <div class="df-card">
+            <div class="card-head">
+              <h5>提案成交漏斗</h5>
+              <div class="rate-pair">
+                <div><span class="k">當月成交率</span><span class="v" id="rateMonth" style="color:#22D3EE">3.87%</span></div>
+                <div><span class="k" id="rateRangeLabel">近30天成交率</span><span class="v" id="rateRange" style="color:#5FCB63">3.79%</span></div>
+              </div>
+            </div>
+            <p class="card-sub">期間總計：總投遞 → 開啟對話 → 最終成交（SQL）</p>
+            <div id="svgFunnel" class="df-chart-box" style="height:230px;display:flex;align-items:center;justify-content:center;"></div>
+          </div>
+          <div class="df-card">
+            <h5>每日工作階段趨勢</h5>
+            <p class="card-sub">Sessions · 使用者數（GA4）</p>
+            <div class="df-chart-box" style="height:230px;"><canvas id="dailyChart"></canvas><div class="chart-tooltip" id="dailyTooltip"></div></div>
+          </div>
+        </div>
+
+        <div class="df-card df-full">
+          <div class="card-head">
+            <h5>事件每日趨勢 Top 5</h5>
+            <div id="evTotals" style="display:flex;flex-wrap:wrap;gap:16px;font-size:11.5px;font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums;"></div>
+          </div>
+          <p class="card-sub">各事件觸發次數日變化對比（GA4）</p>
+          <div class="df-chart-box" style="height:280px;"><canvas id="eventsChart"></canvas><div class="chart-tooltip" id="eventsTooltip"></div></div>
+        </div>
+
+        <div class="df-card df-full">
+          <h5 style="margin-bottom:4px;">月度提案漏斗總覽</h5>
+          <div class="df-legend-note">
+            <span><b>橫條寬度</b> = 當月接受件數佔最高月份比例</span>
+            <span><b>橫條內 %</b> = 成交率（成交數 ÷ 接受件數）</span>
+            <span><b>流失率</b> = 未成交 ÷ 接受件數</span>
+          </div>
+          <div id="cohortBars" style="margin-bottom:18px;"></div>
+          <div class="df-table-wrap">
+            <table class="df-table">
+              <thead><tr>
+                <th>月份</th><th>總提案</th><th>案主諮詢</th><th>專家提案</th><th>開啟對話</th><th>成交數</th><th>轉換率</th>
+              </tr></thead>
+              <tbody id="cohortTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="df-two-col">
+          <div class="df-card">
+            <h5>流量來源分布</h5>
+            <p class="card-sub">各管道工作階段數（GA4）</p>
+            <div class="df-donut-wrap">
+              <div class="df-donut" id="channelDonut"></div>
+              <div class="df-donut-legend" id="channelLegend"></div>
+            </div>
+          </div>
+          <div class="df-card">
+            <h5>熱門頁面 Top 10</h5>
+            <p class="card-sub">GA4 · 依頁面標題排序</p>
+            <div class="df-table-wrap">
+              <table class="df-table" style="font-size:11.5px;">
+                <thead><tr><th style="text-align:left;">頁面</th><th>瀏覽數</th><th>活躍使用者</th></tr></thead>
+                <tbody id="pagesTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <p class="df-footer-note" id="rangeFooterNote">資料範圍：2026-07-27 ～ 2026-08-25 · 情境模擬數據</p>
+      </div>
+    </div>
+
+    <div class="sim-flag">
+      <span>⚠</span>
+      <span><b>資料說明：</b>上方圖表數字為情境模擬（依真實資料庫欄位結構與量級重建），並非任一時間點的實際營運數字，僅作品集展示用；真實版本連線 MariaDB與 GA4 Reporting API 即時查詢。</span>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div>
+      <h3>我在這個專案的角色</h3>
+      <ul>
+        <li>撰寫月度提案漏斗、成交率、cohort 留存等 SQL 查詢邏輯。</li>
+        <li>設計並開發整合式儀表板介面，串接 SQL 與 GA4 兩種資料來源。</li>
+        <li>與 PM 對齊「成交率」等關鍵指標口徑，避免不同系統各說各話。</li>
+      </ul>
+    </div>
+    <div class="foot-note-wrap">
+      <p class="small">出任務（Tasker）是台灣的媒合外包接案平台。本專案為內部數據工具，此頁為作品集靜態重建版本。</p>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var isDark = true; // device frame always renders as a fixed dark screenshot
+
+  // ---------- seeded noise generator (deterministic but non-uniform, so re-loads stay stable) ----------
+  function mulberry32(seed) {
+    return function () {
+      seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+  // startMonIdx rotates the weekly pattern so day 0 lines up with the real weekday of the chosen start date
+  function genSeries(seed, base, weeklyPattern, noiseAmt, trendAmt, n, startMonIdx) {
+    startMonIdx = startMonIdx || 0;
+    var rand = mulberry32(seed);
+    var out = [];
+    for (var i = 0; i < n; i++) {
+      var dow = (startMonIdx + i) % 7;
+      var weekly = weeklyPattern[dow];
+      var trend = 1 + trendAmt * Math.sin((i / n) * Math.PI * 1.4 + seed % 7);
+      var noise = 1 + (rand() - 0.5) * 2 * noiseAmt;
+      out.push(Math.max(0, Math.round(base * weekly * trend * noise)));
+    }
+    return out;
+  }
+
+  // ---------- static reference data (not tied to the selected date range) ----------
+  var weekdayCurve     = [1.00, 1.07, 1.14, 1.09, 0.95, 0.65, 0.60]; // GA4 traffic: weekday-heavy
+  var weekdayCurveBiz  = [1.00, 1.05, 1.10, 1.06, 0.92, 0.55, 0.50]; // proposal submissions
+  var weekdayCurveChat = [1.00, 1.06, 1.12, 1.08, 0.90, 0.52, 0.47]; // opened conversations
+
+  var channelShares = [
+    { name: 'Direct',         share: 0.3300, color: '#A78BFA' },
+    { name: 'Organic Search', share: 0.2500, color: '#22D3EE' },
+    { name: 'Paid Search',    share: 0.1400, color: '#FBB100' },
+    { name: 'Cross-network',  share: 0.0900, color: '#5FCB63' },
+    { name: 'Email',          share: 0.0700, color: '#FC9A5C' },
+    { name: 'Referral',       share: 0.0500, color: '#FC6D88' },
+    { name: 'Paid Social',    share: 0.0300, color: '#5B9BF5' },
+    { name: 'Organic Social', share: 0.0200, color: '#4ADE80' },
+    { name: 'Unassigned',     share: 0.0200, color: '#7C85A0' }
+  ];
+
+  // 月度提案漏斗總覽是固定的歷史月報彙整，不隨上方日期篩選器變動（跟真實工具行為一致）
+  var cohort = [
+    { m: '2026-01', total: 7300,  consult: 518, expert: 6782,  chats: 1290, deals: 32, rate: 2.48 },
+    { m: '2026-02', total: 7700,  consult: 547, expert: 7153,  chats: 1360, deals: 35, rate: 2.57 },
+    { m: '2026-03', total: 8200,  consult: 590, expert: 7610,  chats: 1450, deals: 38, rate: 2.62 },
+    { m: '2026-04', total: 9100,  consult: 640, expert: 8460,  chats: 1620, deals: 46, rate: 2.84 },
+    { m: '2026-05', total: 9800,  consult: 700, expert: 9100,  chats: 1810, deals: 55, rate: 3.04 },
+    { m: '2026-06', total: 10600, consult: 760, expert: 9840,  chats: 2005, deals: 66, rate: 3.29 },
+    { m: '2026-07', total: 11400, consult: 820, expert: 10580, chats: 2210, deals: 79, rate: 3.58 },
+    { m: '2026-08', total: 12300, consult: 880, expert: 11420, chats: 2430, deals: 94, rate: 3.87 }
+  ];
+
+  // 熱門頁面的基準數字（在 30 天、sessions ≈ 281,363 時觀測），依選取區間的 sessions 等比例縮放
+  var PAGES_BASE_SESSIONS = 281363;
+  var pagesBase = [
+    { title: '/index-center.html',                             views: 612, users: 9   },
+    { title: '影片-2026最新案件｜我要接案｜出任務 (/cases)',      views: 201, users: 52  },
+    { title: '/cases/list',                                     views: 178, users: 96  },
+    { title: '/expert/lawyer-accountant',                       views: 142, users: 131 },
+    { title: '/workroom/demo-8f2k',                             views: 119, users: 104 },
+    { title: '/users/tasker/tasker-point-center',               views: 85,  users: 47  },
+    { title: '/services/lawyer-accountant',                     views: 61,  users: 55  },
+    { title: '/expert/home-repair',                             views: 54,  users: 49  },
+    { title: '/workroom/demo-q71x',                             views: 41,  users: 3   },
+    { title: '/cases/list?category=design',                     views: 33,  users: 11  }
+  ];
+
+  // ---------- funnel (procedural SVG from data, not hand-authored paths) ----------
+  function renderFunnel(total, chats, deals, avgDealAmt) {
+    var stages = [
+      { label: '總提案投遞', value: total, color: '#3E4A70' },
+      { label: '開啟對話',   value: chats, color: '#5B9BF5' },
+      { label: '最終成交',   value: deals, color: '#5FCB63' }
+    ];
+    var maxVal = stages[0].value || 1;
+    var svgW = 480, barH = 40, gapH = 46, maxBarW = 220, labelX = 96;
+    var extraH = 20;
+    var svgH = stages.length * barH + (stages.length - 1) * gapH + 26 + extraH;
+    var svg = '';
+    stages.forEach(function (s, i) {
+      var w = Math.max(s.value / maxVal * maxBarW, 6);
+      var x = labelX + (maxBarW - w) / 2;
+      var y = 13 + i * (barH + gapH);
+      if (i < stages.length - 1) {
+        var nw = Math.max(stages[i+1].value / maxVal * maxBarW, 6);
+        var nx = labelX + (maxBarW - nw) / 2;
+        svg += '<polygon points="' + x + ',' + (y+barH) + ' ' + (x+w) + ',' + (y+barH) + ' ' + (nx+nw) + ',' + (y+barH+gapH) + ' ' + nx + ',' + (y+barH+gapH) + '" fill="' + s.color + '" opacity="0.18"/>';
+        var rate = (s.value > 0 ? (stages[i+1].value / s.value * 100) : 0).toFixed(1);
+        svg += '<text x="' + (labelX + maxBarW/2) + '" y="' + (y+barH+gapH/2+4) + '" text-anchor="middle" fill="#FBB100" font-size="12" font-weight="700" font-family="Geist, sans-serif">' + rate + '%</text>';
+      }
+      svg += '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + barH + '" rx="4" fill="' + s.color + '" opacity="0.9"/>';
+      svg += '<text x="' + (labelX - 10) + '" y="' + (y + barH/2 + 4) + '" text-anchor="end" fill="#7C85A0" font-size="12" font-family="Geist,Noto Sans TC,sans-serif">' + s.label + '</text>';
+      svg += '<text x="' + (x + w + 10) + '" y="' + (y + barH/2 + 5) + '" text-anchor="start" fill="#EBEEF3" font-size="19" font-weight="700" font-family="Geist, sans-serif">' + s.value.toLocaleString() + '</text>';
+      if (i === stages.length - 1) {
+        svg += '<text x="' + (x + w + 10) + '" y="' + (y + barH + 16) + '" text-anchor="start" fill="#5FCB63" font-size="11" font-family="Geist,Noto Sans TC,sans-serif">均 $' + avgDealAmt.toLocaleString() + '</text>';
+      }
+    });
+    document.getElementById('svgFunnel').innerHTML = '<svg viewBox="0 0 ' + svgW + ' ' + svgH + '" width="100%" height="100%">' + svg + '</svg>';
+  }
+
+  // ---------- cohort bars + table (static, independent of the date filter) ----------
+  (function () {
+    var el = document.getElementById('cohortBars');
+    var maxChats = Math.max.apply(null, cohort.map(function (r) { return r.chats; }));
+    var colors = ['#818CF8','#A78BFA','#22D3EE','#5FCB63','#FBB100','#FC9A5C'];
+    var html = '';
+    cohort.forEach(function (r, i) {
+      var notDeals = r.chats - r.deals;
+      var dropRate = (notDeals / r.chats * 100).toFixed(1);
+      var barW = Math.round(r.chats / maxChats * 100);
+      var color = colors[i % colors.length];
+      html += '<div class="df-cohort-row">'
+        + '<div class="m">' + r.m + '</div>'
+        + '<div class="n" style="color:' + color + '">' + r.chats.toLocaleString() + '</div>'
+        + '<div class="bar-track"><div class="bar-fill" style="width:' + barW + '%;background:' + color + 'cc"><span>' + (barW > 16 ? r.rate.toFixed(1) + '%' : '') + '</span></div></div>'
+        + '<div class="drop">' + notDeals.toLocaleString() + ' <b>' + dropRate + '%</b></div>'
+        + '</div>';
+    });
+    el.innerHTML = html;
+
+    var tbody = document.getElementById('cohortTable');
+    var rows = '';
+    cohort.slice().reverse().forEach(function (r) {
+      rows += '<tr><td>' + r.m + '</td><td>' + r.total.toLocaleString() + '</td><td style="color:#22D3EE">' + r.consult.toLocaleString()
+        + '</td><td style="color:#A78BFA">' + r.expert.toLocaleString() + '</td><td style="color:#5B9BF5">' + r.chats.toLocaleString()
+        + '</td><td style="color:#5FCB63">' + r.deals.toLocaleString() + '</td><td style="color:#FBB100;font-weight:700">' + r.rate.toFixed(2) + '%</td></tr>';
+    });
+    tbody.innerHTML = rows;
+  })();
+
+  // ---------- pages table (views/users scaled to the selected range's sessions total) ----------
+  function renderPages(scaleRatio) {
+    var tbody = document.getElementById('pagesTable');
+    var rows = '';
+    pagesBase.forEach(function (p) {
+      var v = Math.max(1, Math.round(p.views * scaleRatio));
+      var u = Math.max(0, Math.round(p.users * scaleRatio));
+      rows += '<tr><td style="text-align:left;color:#B4B8C1;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">' + p.title + '</td>'
+        + '<td style="color:#A78BFA">' + v.toLocaleString() + '</td><td style="color:#7C85A0">' + u.toLocaleString() + '</td></tr>';
+    });
+    tbody.innerHTML = rows;
+  }
+
+  // ---------- donut (CSS conic-gradient) ----------
+  function renderChannels(sessionsTotal) {
+    var counts = channelShares.map(function (c) {
+      return { name: c.name, color: c.color, value: Math.round(c.share * sessionsTotal) };
+    });
+    var total = counts.reduce(function (s, c) { return s + c.value; }, 0) || 1;
+    var acc = 0, stops = [];
+    counts.forEach(function (c) {
+      var start = acc / total * 360;
+      acc += c.value;
+      var end = acc / total * 360;
+      stops.push(c.color + ' ' + start.toFixed(2) + 'deg ' + end.toFixed(2) + 'deg');
+    });
+    var donut = document.getElementById('channelDonut');
+    donut.style.background = 'conic-gradient(' + stops.join(', ') + ')';
+    donut.style.mask = 'radial-gradient(farthest-side, transparent 62%, #000 63%)';
+    donut.style.webkitMask = 'radial-gradient(farthest-side, transparent 62%, #000 63%)';
+
+    var legend = document.getElementById('channelLegend');
+    var html = '';
+    counts.forEach(function (c) {
+      var pct = (c.value / total * 100).toFixed(1);
+      html += '<div class="row"><span class="sw" style="background:' + c.color + '"></span>' + c.name + '<span class="pct">' + pct + '%</span></div>';
+    });
+    legend.innerHTML = html;
+  }
+
+  // ---------- canvas line charts (hand-rolled, no external chart lib) ----------
+  // Interactive: hover / touch shows a crosshair + a tooltip listing every series' value for that day.
+  function createLineChart(canvas, tooltipEl, labels, fullLabels, series, opts) {
+    opts = opts || {};
+    var layout = null;
+    var hoverIdx = null;
+
+    function draw() {
+      var dpr = window.devicePixelRatio || 1;
+      var cssW = canvas.parentElement.clientWidth;
+      var cssH = canvas.parentElement.clientHeight;
+      canvas.width = cssW * dpr;
+      canvas.height = cssH * dpr;
+      canvas.style.width = cssW + 'px';
+      canvas.style.height = cssH + 'px';
+      var ctx = canvas.getContext('2d');
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+
+      var padL = 46, padR = 10, padT = 10, padB = 22;
+      var plotW = cssW - padL - padR;
+      var plotH = cssH - padT - padB;
+
+      var maxV = 0;
+      series.forEach(function (s) { s.data.forEach(function (v) { if (v > maxV) maxV = v; }); });
+      maxV = maxV * 1.08;
+
+      layout = { padL: padL, padT: padT, plotW: plotW, plotH: plotH, maxV: maxV, cssW: cssW, cssH: cssH };
+
+      // grid
+      ctx.strokeStyle = 'rgba(148,163,184,0.10)';
+      ctx.lineWidth = 1;
+      var gridN = 4;
+      ctx.font = '10px Geist, sans-serif';
+      ctx.fillStyle = '#7C85A0';
+      ctx.textAlign = 'right';
+      ctx.textBaseline = 'middle';
+      for (var g = 0; g <= gridN; g++) {
+        var gy = padT + plotH - (plotH * g / gridN);
+        ctx.beginPath(); ctx.moveTo(padL, gy); ctx.lineTo(padL + plotW, gy); ctx.stroke();
+        var val = maxV * g / gridN;
+        var label = val >= 1000 ? (val / 1000).toFixed(0) + 'k' : val.toFixed(0);
+        ctx.fillText(label, padL - 8, gy);
+      }
+
+      // x labels (sparse)
+      ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      var maxLb = Math.max(3, Math.min(8, Math.floor(plotW / 46)));
+      var step = Math.ceil(labels.length / maxLb), lastI = labels.length - 1, idx = [];
+      for (var k = 0; k <= lastI; k += step) idx.push(k);
+      if (idx[idx.length - 1] !== lastI) { if (lastI - idx[idx.length - 1] < step * 0.75) idx.pop(); idx.push(lastI); }
+      idx.forEach(function (i) {
+        var x = padL + plotW * (i / (labels.length - 1 || 1));
+        ctx.textAlign = i === lastI && idx.length > 1 ? 'right' : (i === 0 ? 'left' : 'center');
+        ctx.fillText(labels[i], i === lastI ? x + 2 : x, padT + plotH + 6);
+      });
+      ctx.textAlign = 'center';
+
+      series.forEach(function (s) {
+        var pts = s.data.map(function (v, i) {
+          return [padL + plotW * (i / (s.data.length - 1)), padT + plotH - (v / maxV) * plotH];
+        });
+
+        ctx.beginPath();
+        ctx.moveTo(pts[0][0], pts[0][1]);
+        for (var i = 0; i < pts.length - 1; i++) {
+          var p0 = pts[i === 0 ? 0 : i - 1];
+          var p1 = pts[i];
+          var p2 = pts[i + 1];
+          var p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+          var c1x = p1[0] + (p2[0] - p0[0]) / 6;
+          var c1y = p1[1] + (p2[1] - p0[1]) / 6;
+          var c2x = p2[0] - (p3[0] - p1[0]) / 6;
+          var c2y = p2[1] - (p3[1] - p1[1]) / 6;
+          ctx.bezierCurveTo(c1x, c1y, c2x, c2y, p2[0], p2[1]);
+        }
+        ctx.strokeStyle = s.color;
+        ctx.lineWidth = 2;
+        ctx.lineJoin = 'round';
+        ctx.stroke();
+
+        if (opts.fill) {
+          ctx.lineTo(padL + plotW, padT + plotH);
+          ctx.lineTo(padL, padT + plotH);
+          ctx.closePath();
+          ctx.fillStyle = s.color + '1f';
+          ctx.fill();
+        }
+
+        // endpoint marker
+        var lastI = s.data.length - 1;
+        var lx = padL + plotW;
+        var ly = padT + plotH - (s.data[lastI] / maxV) * plotH;
+        ctx.beginPath(); ctx.arc(lx, ly, 3, 0, Math.PI * 2);
+        ctx.fillStyle = s.color; ctx.fill();
+      });
+
+      if (hoverIdx !== null) {
+        var hx = padL + plotW * (hoverIdx / (labels.length - 1));
+        ctx.save();
+        ctx.strokeStyle = 'rgba(235,238,243,0.22)';
+        ctx.lineWidth = 1;
+        ctx.beginPath(); ctx.moveTo(hx, padT); ctx.lineTo(hx, padT + plotH); ctx.stroke();
+        ctx.restore();
+
+        series.forEach(function (s) {
+          var v = s.data[hoverIdx];
+          var hy = padT + plotH - (v / maxV) * plotH;
+          ctx.beginPath(); ctx.arc(hx, hy, 4, 0, Math.PI * 2);
+          ctx.fillStyle = '#060E20'; ctx.fill();
+          ctx.lineWidth = 2; ctx.strokeStyle = s.color; ctx.stroke();
+        });
+      }
+    }
+
+    function indexFromClientX(clientX) {
+      var rect = canvas.getBoundingClientRect();
+      var x = clientX - rect.left;
+      var t = (x - layout.padL) / layout.plotW;
+      t = Math.max(0, Math.min(1, t));
+      return Math.round(t * (labels.length - 1));
+    }
+
+    function showTooltip(idx) {
+      if (!tooltipEl) return;
+      var rows = series.map(function (s) {
+        return '<div class="tt-row"><span class="tt-sw" style="background:' + s.color + '"></span>'
+          + '<span class="tt-name">' + (s.name || '') + '</span><b>' + s.data[idx].toLocaleString() + '</b></div>';
+      }).join('');
+      tooltipEl.innerHTML = '<div class="tt-date">' + fullLabels[idx] + '</div>' + rows;
+      tooltipEl.classList.add('show');
+
+      var hx = layout.padL + layout.plotW * (idx / (labels.length - 1));
+      var ttW = tooltipEl.offsetWidth || 150;
+      var left = hx + 14;
+      if (left + ttW > layout.cssW - 4) left = hx - ttW - 14;
+      left = Math.max(4, Math.min(left, layout.cssW - ttW - 4));
+      tooltipEl.style.left = left + 'px';
+      tooltipEl.style.top = '6px';
+    }
+    function hideTooltip() {
+      if (tooltipEl) tooltipEl.classList.remove('show');
+    }
+
+    function onMove(clientX) {
+      if (!layout) return;
+      var idx = indexFromClientX(clientX);
+      if (idx === hoverIdx) { showTooltip(idx); return; }
+      hoverIdx = idx;
+      draw();
+      showTooltip(idx);
+    }
+    function onLeave() {
+      hoverIdx = null;
+      draw();
+      hideTooltip();
+    }
+
+    canvas.addEventListener('mousemove', function (e) { onMove(e.clientX); });
+    canvas.addEventListener('mouseleave', onLeave);
+    canvas.addEventListener('touchstart', function (e) { onMove(e.touches[0].clientX); }, { passive: true });
+    canvas.addEventListener('touchmove', function (e) { onMove(e.touches[0].clientX); e.preventDefault(); }, { passive: false });
+    canvas.addEventListener('touchend', onLeave);
+
+    draw();
+    return {
+      redraw: function () { draw(); },
+      update: function (newLabels, newFullLabels, newSeries) {
+        labels = newLabels; fullLabels = newFullLabels; series = newSeries;
+        hoverIdx = null;
+        draw();
+        hideTooltip();
+      }
+    };
+  }
+
+  // ---------- date-range filter: orchestrates every section below the KPI cards ----------
+  var ANCHOR_TODAY = '2026-08-25'; // "today" the demo is anchored to — matches the live tool's default 30-day window
+
+  function fmtISO(d) {
+    var mm = String(d.getMonth() + 1).padStart(2, '0');
+    var dd = String(d.getDate()).padStart(2, '0');
+    return d.getFullYear() + '-' + mm + '-' + dd;
+  }
+  function parseISO(s) { return new Date(s + 'T00:00:00'); }
+  function addDays(d, n) { var r = new Date(d); r.setDate(r.getDate() + n); return r; }
+  function dayCount(startStr, endStr) { return Math.round((parseISO(endStr) - parseISO(startStr)) / 86400000) + 1; }
+  function buildLabels(startStr, n) {
+    var start = parseISO(startStr);
+    var short = [], full = [];
+    for (var i = 0; i < n; i++) {
+      var d = addDays(start, i);
+      short.push((d.getMonth() + 1) + '/' + d.getDate());
+      full.push(fmtISO(d));
+    }
+    return { short: short, full: full };
+  }
+
+  var dailyChartInstance = null, eventsChartInstance = null;
+
+  function applyRange(startStr, endStr) {
+    if (parseISO(startStr) > parseISO(endStr)) { var t = startStr; startStr = endStr; endStr = t; }
+    var n = Math.min(366, Math.max(1, dayCount(startStr, endStr)));
+    var start = parseISO(startStr);
+    var startMonIdx = (start.getDay() + 6) % 7; // JS getDay() is Sun-first; weeklyPattern arrays are Mon-first
+    var seedOffset = Math.floor(start.getTime() / 86400000) % 1000; // same range always regenerates the same numbers
+    var labels = buildLabels(startStr, n);
+
+    var sessions = genSeries(101 + seedOffset, 10400, weekdayCurve, 0.10, 0.06, n, startMonIdx);
+    var users = (function () {
+      var rand = mulberry32(202 + seedOffset);
+      return sessions.map(function (s) { return Math.round(s * (0.74 + rand() * 0.13)); });
+    })();
+
+    var eventSeries = [
+      { name: 'scroll',          color: '#818CF8', data: genSeries(11 + seedOffset, 63000, [1.00,1.09,1.17,1.11,0.94,0.60,0.55], 0.13, 0.07, n, startMonIdx) },
+      { name: 'page_view',       color: '#5FCB63', data: genSeries(22 + seedOffset, 31500, [1.00,1.05,1.11,1.08,0.97,0.68,0.62], 0.12, -0.04, n, startMonIdx) },
+      { name: 'user_engagement', color: '#FBB100', data: genSeries(33 + seedOffset, 24200, [1.00,1.03,1.08,1.06,0.95,0.71,0.65], 0.15, 0.05, n, startMonIdx) },
+      { name: 'view_item_list',  color: '#22D3EE', data: genSeries(44 + seedOffset, 10600, [1.00,1.12,1.21,1.14,0.97,0.58,0.52], 0.17, 0.09, n, startMonIdx) },
+      { name: 'begin_chat',      color: '#FC6D88', data: genSeries(55 + seedOffset, 83,    [1.00,1.10,1.18,1.12,0.90,0.55,0.48], 0.22, 0.11, n, startMonIdx) }
+    ];
+
+    var proposalsDaily = genSeries(303 + seedOffset, 428, weekdayCurveBiz, 0.12, 0.05, n, startMonIdx);
+    var chatsDaily = genSeries(404 + seedOffset, 77, weekdayCurveChat, 0.15, 0.04, n, startMonIdx);
+    var dealsDaily = (function () {
+      var rand = mulberry32(505 + seedOffset);
+      return chatsDaily.map(function (c) { return Math.round(c * (0.030 + rand() * 0.016)); });
+    })();
+
+    var sessionsTotal = sessions.reduce(function (a, b) { return a + b; }, 0);
+    var usersTotal = users.reduce(function (a, b) { return a + b; }, 0);
+    var proposalsTotal = proposalsDaily.reduce(function (a, b) { return a + b; }, 0);
+    var consultTotal = Math.round(proposalsTotal * 0.071);
+    var expertTotal = proposalsTotal - consultTotal;
+    var chatsTotal = chatsDaily.reduce(function (a, b) { return a + b; }, 0);
+    var dealsTotal = dealsDaily.reduce(function (a, b) { return a + b; }, 0);
+    var convRate = chatsTotal > 0 ? (dealsTotal / chatsTotal * 100) : 0;
+    var avgDealAmt = Math.round(41600 * (0.9 + mulberry32(707 + seedOffset)() * 0.2) / 100) * 100;
+
+    document.getElementById('kpiProposals').textContent = proposalsTotal.toLocaleString();
+    document.getElementById('kpiProposalsSub').textContent = '諮詢 ' + consultTotal.toLocaleString() + ' · 提案 ' + expertTotal.toLocaleString();
+    document.getElementById('kpiChats').textContent = chatsTotal.toLocaleString();
+    document.getElementById('kpiDeals').textContent = dealsTotal.toLocaleString();
+    document.getElementById('kpiRate').textContent = convRate.toFixed(2) + '%';
+    document.getElementById('kpiSessions').textContent = sessionsTotal.toLocaleString();
+    document.getElementById('kpiUsers').textContent = usersTotal.toLocaleString();
+
+    document.getElementById('rateMonth').textContent = cohort[cohort.length - 1].rate.toFixed(2) + '%';
+    document.getElementById('rateRangeLabel').textContent = '近' + n + '天成交率';
+    document.getElementById('rateRange').textContent = convRate.toFixed(2) + '%';
+
+    renderFunnel(proposalsTotal, chatsTotal, dealsTotal, avgDealAmt);
+    renderChannels(sessionsTotal);
+    renderPages(sessionsTotal / PAGES_BASE_SESSIONS);
+
+    var dailySeries = [
+      { name: '工作階段', color: '#A78BFA', data: sessions },
+      { name: '使用者數', color: '#22D3EE', data: users }
+    ];
+    if (!dailyChartInstance) {
+      dailyChartInstance = createLineChart(document.getElementById('dailyChart'), document.getElementById('dailyTooltip'), labels.short, labels.full, dailySeries, { fill: true });
+    } else {
+      dailyChartInstance.update(labels.short, labels.full, dailySeries);
+    }
+    if (!eventsChartInstance) {
+      eventsChartInstance = createLineChart(document.getElementById('eventsChart'), document.getElementById('eventsTooltip'), labels.short, labels.full, eventSeries);
+    } else {
+      eventsChartInstance.update(labels.short, labels.full, eventSeries);
+    }
+
+    document.getElementById('evTotals').innerHTML = eventSeries.map(function (s) {
+      var total = s.data.reduce(function (a, b) { return a + b; }, 0);
+      return '<span style="color:' + s.color + '">' + s.name + ' <strong>' + total.toLocaleString() + '</strong></span>';
+    }).join('');
+
+    document.getElementById('rangeFooterNote').textContent = '資料範圍：' + startStr + ' ～ ' + endStr + ' · 情境模擬數據';
+    document.getElementById('startDateInput').value = startStr;
+    document.getElementById('endDateInput').value = endStr;
+  }
+
+  // ---------- filter controls ----------
+  var rangeButtons = Array.prototype.slice.call(document.querySelectorAll('.df-filter .ranges button'));
+  function setActiveRangeButton(days) {
+    rangeButtons.forEach(function (b) { b.classList.toggle('active', days != null && +b.dataset.days === days); });
+  }
+  rangeButtons.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var days = +btn.dataset.days;
+      var end = parseISO(ANCHOR_TODAY);
+      var start = addDays(end, -(days - 1));
+      setActiveRangeButton(days);
+      applyRange(fmtISO(start), fmtISO(end));
+    });
+  });
+
+  var startInput = document.getElementById('startDateInput');
+  var endInput = document.getElementById('endDateInput');
+  [startInput, endInput].forEach(function (inp) {
+    inp.addEventListener('input', function () { setActiveRangeButton(null); });
+  });
+
+  var applyBtn = document.getElementById('applyBtn');
+  applyBtn.addEventListener('click', function () {
+    if (!startInput.value || !endInput.value) return;
+    applyBtn.disabled = true;
+    var prevLabel = applyBtn.textContent;
+    applyBtn.textContent = '查詢中…';
+    window.setTimeout(function () {
+      applyRange(startInput.value, endInput.value);
+      applyBtn.disabled = false;
+      applyBtn.textContent = prevLabel;
+    }, 260);
+  });
+
+  applyRange('2026-07-27', '2026-08-25'); // initial render — matches the "近 30 天" preset already marked active in HTML
+
+  var raf;
+  window.addEventListener('resize', function () {
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(function () {
+      if (dailyChartInstance) dailyChartInstance.redraw();
+      if (eventsChartInstance) eventsChartInstance.redraw();
+    });
+  });
+})();
+</script>
+
+<script>
+(function(){if(window.parent===window)return;var last=0;function send(){var h=Math.ceil(document.documentElement.scrollHeight);if(h!==last){last=h;window.parent.postMessage({dashH:h},'*')}}
+window.addEventListener('load',send);window.addEventListener('resize',send);if(window.ResizeObserver)new ResizeObserver(send).observe(document.body);setTimeout(send,600);})();
+</script>
