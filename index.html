@@ -900,10 +900,10 @@ html.l-en .wrapup dl>div{grid-template-columns:10em minmax(0,1fr)}
 <header class="top"><div class="wrap">
 <a class="brand" href="#home"><img src="img/logo.png" alt="EW logo"><span>吳凡舒<span class="en"> Enther Wu</span></span></a>
 <nav class="main">
-<a href="#home-kpi" data-v="home-kpi">關鍵成果</a>
-<a href="#home-cases" data-v="home-cases">精選專案</a>
-<a href="#home-method" data-v="home-method">工作方法</a>
-<a href="#home-about" data-v="home-about">職涯經歷</a>
+<a href="#home-kpi" data-v="home-kpi"><span class="nl-d">關鍵成果</span><span class="nl-m">成果</span></a>
+<a href="#home-cases" data-v="home-cases"><span class="nl-d">精選專案</span><span class="nl-m">專案</span></a>
+<a href="#home-method" data-v="home-method"><span class="nl-d">工作方法</span><span class="nl-m">方法</span></a>
+<a href="#home-about" data-v="home-about"><span class="nl-d">職涯經歷</span><span class="nl-m">經歷</span></a>
 <a class="nav-cv" href="#cv"><span class="nv-l">查看</span>PDF履歷</a>
 </nav></div></header>
 
@@ -1767,7 +1767,7 @@ function walk(root){if(root.nodeType===3){tx(root);return}if(root.nodeType!==1)r
 walk(document.body);
 new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==='characterData')tx(m.target);else if(m.type==='attributes')el(m.target);else m.addedNodes.forEach(walk)})})
  .observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:AT});
-var NS={'home-kpi':'Results','home-cases':'Projects','home-method':'Approach','home-about':'Career'};document.querySelectorAll('nav.main a[data-v]').forEach(function(x){var m=NS[x.getAttribute('data-v')];if(m)x.innerHTML='<span class="nl-d">'+x.textContent+'</span><span class="nl-m">'+m+'</span>'});
+var NS={'home-kpi':'Results','home-cases':'Projects','home-method':'Approach','home-about':'Career'};document.querySelectorAll('nav.main a[data-v]').forEach(function(x){var m=NS[x.getAttribute('data-v')];if(m)x.innerHTML='<span class="nl-d">'+(x.querySelector('.nl-d')||x).textContent+'</span><span class="nl-m">'+m+'</span>'});
 var cv=document.querySelector('nav.main a.nav-cv');if(cv)cv.innerHTML='<span class="nl-d">'+cv.innerHTML+'</span><span class="nl-m">CV</span>';
 document.querySelectorAll('.ptl .ptl-l').forEach(function(x){var t=x.textContent.trim();if(t)x.setAttribute('title',t)});
 var PS={'#payment':'Payments','#research':'White Paper','#strategy':'Biz Services','#matching':'Matching','#taskergo':'TaskerGo','#data':'Data','#subscription':'Subscription'};document.querySelectorAll('.ptl a.ptl-l').forEach(function(x){var m=PS[x.getAttribute('href')];if(m)x.innerHTML='<span class="nl-d">'+x.innerHTML+'</span><span class="nl-m">'+m+'</span>'});
