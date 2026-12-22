@@ -59,27 +59,34 @@
   window.gtag = window.gtag || gtag;
 
   var page = current(true);
-  gtag('js', new Date());
-  gtag('config', ID, { send_page_view: false, page_location: page.url, page_title: page.title });
 
-  /* 切換語言會重新整理頁面，不重複計算 */
-  var skip = false;
-  try { skip = sessionStorage.getItem('ew-lang-reload') === '1'; sessionStorage.removeItem('ew-lang-reload'); } catch (e) {}
-  if (!skip) gtag('event', 'page_view');
+  /* 這個 GA4 資源開啟了「忽略重複的網頁設定」，config 的參數（含 send_page_view:false）不會生效，
+     載入時一定會自動送出一次 page_view，標題直接讀 document.title。
+     所以第一次瀏覽交給 GA4 自動送，這裡只讓它讀到案例名稱；瀏覽器分頁上的標題不受影響。 */
+  var td = Object.getOwnPropertyDescriptor(Document.prototype, 'title');
+  Object.defineProperty(document, 'title', {
+    configurable: true,
+    get: function () { return page.title; },
+    set: function (v) { td.set.call(document, v); }
+  });
+
+  gtag('js', new Date());
+  gtag('set', { page_location: page.url, page_title: page.title });
+  gtag('config', ID);
 
   window.addEventListener('hashchange', function () {
     var next = current(false);
     if (next.title === page.title) return;
-    gtag('config', ID, { send_page_view: false, update: true, page_location: next.url, page_title: next.title, page_referrer: page.url });
-    gtag('event', 'page_view');
+    var from = page.url;
     page = next;
+    gtag('set', { page_location: next.url, page_title: next.title, page_referrer: from });
+    gtag('event', 'page_view');
   });
 
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('a,button');
     if (!t) return;
-    if (t.classList.contains('lang-sw')) { try { sessionStorage.setItem('ew-lang-reload', '1'); } catch (x) {} }
-    else if (t.id === 'cvPrint') gtag('event', 'resume_download');
+    if (t.id === 'cvPrint') gtag('event', 'resume_download');
     else if (t.id === 'cvBrowserPrint') gtag('event', 'resume_print');
     else if (t.matches('.wp-open,.wp-full')) gtag('event', 'whitepaper_open');
   }, true);
