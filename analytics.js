@@ -78,6 +78,7 @@
     var next = current(false);
     if (next.title === page.title) return;
     var from = page.url;
+    gtag('event', 'user_engagement'); /* 先結算停留時間，才會記在離開的那一頁 */
     page = next;
     gtag('set', { page_location: next.url, page_title: next.title, page_referrer: from });
     gtag('event', 'page_view');
@@ -86,8 +87,8 @@
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('a,button');
     if (!t) return;
-    if (t.id === 'cvPrint') gtag('event', 'resume_download');
-    else if (t.id === 'cvBrowserPrint') gtag('event', 'resume_print');
+    /* 下載履歷由 GA4 內建的 file_download 事件記錄 */
+    if (t.id === 'cvBrowserPrint') gtag('event', 'resume_print');
     else if (t.matches('.wp-open,.wp-full')) gtag('event', 'whitepaper_open');
   }, true);
 
