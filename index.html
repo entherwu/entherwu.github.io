@@ -735,6 +735,8 @@ body.wp-lock{overflow:hidden}
 @media(min-width:901px){#aboutgrid .about-l{display:flex;flex-direction:column}#aboutgrid .about-l>.hp-more{margin-top:auto;padding-top:36px}#aboutgrid .hp-more>.hp-pj{margin-bottom:0}#aboutgrid>div:nth-of-type(2)>p:last-child{margin-bottom:0}}
 .tk-link{color:inherit;text-decoration:underline;text-decoration-color:#9d95ff;text-underline-offset:3px}.tk-link:hover{color:var(--aq)}.tk-link span{color:#9d95ff;font-size:.9em}
 @media print{.tk-link span{display:none}}
+.pf-pdf{display:none}
+@media print{.pf-web{display:none}.pf-pdf{display:inline}.cvs-ab a span{text-decoration:underline;text-decoration-color:#9d95ff;text-underline-offset:3px}}
 #home-cases .cards{counter-reset:pj}
 #home-cases .card h3{display:flex;align-items:flex-start;gap:16px}
 #home-cases .card h3::before{counter-increment:pj;content:counter(pj,decimal-leading-zero);flex:none;font-family:Geist,sans-serif;font-weight:500;font-variant-numeric:tabular-nums;font-size:61px;line-height:.8;letter-spacing:-.04em;color:var(--aq);margin-top:2px}
@@ -899,6 +901,7 @@ html.l-en .wrapup dl>div{grid-template-columns:10em minmax(0,1fr)}
 /* type scale unify (12/20): card title 20 / card text 15 / item title 16 / caption 14 */
 table.mkt td{font-size:15px}
 table.mkt td:first-child b{font-size:20px;line-height:1.4}
+@media(min-width:601px){table.mkt td:first-child b{font-size:16px}}
 .pn-card h3,.pn-card .pn-hd h3{font-size:20px}
 .pn-card p,.pn-card p.pn-p{font-size:15px}
 .brief li b{font-size:16px}
@@ -1708,7 +1711,7 @@ h3.phase{font-size:20px}
 </section>
 <aside class="cvs-side">
 <h2><i>02</i>關於我</h2>
-<div class="cvs-ab"><a href="mailto:entherwu@gmail.com"><small>Email</small>entherwu@gmail.com</a><a href="tel:+886930336525"><small>Mobile</small>0930-336-525</a><a href="https://claude.ai/artifact/NDAFZr4xjnj2EPGygCLskN"><small>Portfolio</small>線上作品集 ↗</a></div>
+<div class="cvs-ab"><a href="mailto:entherwu@gmail.com"><small>Email</small><span>entherwu@gmail.com</span></a><a href="tel:+886930336525"><small>Mobile</small><span>0930-336-525</span></a><a href="https://entherwu.github.io/"><small>Portfolio</small><span class="pf-web">線上作品集 ↗</span><span class="pf-pdf">entherwu.github.io</span></a></div>
 <h2><i>03</i>專業技能</h2>
 <dl class="cvs-sk">
 <dt>商業化</dt><dd>付費機制設計、定價策略、轉換漏斗優化、Unit Economics（CAC／LTV）</dd>
