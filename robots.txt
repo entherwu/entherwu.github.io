@@ -1,0 +1,7 @@
+# 網站頁面用 <meta name="robots" content="noindex"> 排除搜尋，所以不封鎖 HTML 頁（封鎖後搜尋引擎會讀不到 noindex）。
+# 履歷 PDF 與圖片無法加 noindex，改用 robots.txt 不讓搜尋引擎抓取。
+User-agent: *
+Disallow: /files/
+
+User-agent: Googlebot-Image
+Disallow: /
