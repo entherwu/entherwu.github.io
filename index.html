@@ -596,10 +596,11 @@ body.cv-printing .cvs h2{break-after:avoid}
 body.cv-printing .rv{opacity:1!important;transform:none!important}
 }
 
-/* print = same layout as web (794px), scaled to fit one A4 page */
+/* print = full-bleed A4: article width x --cvz = 210mm; tune --cvz so the content fills one page */
+@page cv{size:A4;margin:0}
 @media print{
 html body.cv-printing .cv-page{padding:0!important;display:flex;justify-content:center}
-html body.cv-printing .cvs{width:762px!important;max-width:762px!important;padding:40px 40px 12px!important;font-size:13px!important;zoom:var(--cvz,.81)!important}
+html body.cv-printing .cvs{page:cv;width:calc(210mm / var(--cvz,.87))!important;max-width:none!important;padding:44px 52px 0!important;font-size:13px!important;zoom:var(--cvz,.87)!important}
 html body.cv-printing .cvs-pro{grid-template-columns:200px minmax(0,1fr)!important;margin-top:24px!important}
 html body.cv-printing .cvs-grid{grid-template-columns:minmax(0,1fr) 222px!important;margin-top:28px!important}
 html body.cv-printing .cvs-p2{grid-template-columns:minmax(0,1fr) 222px!important;margin-top:26px!important;gap:36px!important}
@@ -611,6 +612,10 @@ html body.cv-printing .cvs-tk b:first-child{margin-top:0!important}
 html body.cv-printing .cvs h2{margin-bottom:14px!important}
 html body.cv-printing .cvs-ct{margin-top:28px!important}
 html body.cv-printing .cvs-tl>li{padding-bottom:16px!important}
+html body.cv-printing .cvs-main{display:flex;flex-direction:column}
+html body.cv-printing .cvs-tl{flex:1;display:flex;flex-direction:column;justify-content:space-between}
+html body.cv-printing .cvs-tl>li:last-child{padding-bottom:0!important}
+html body.cv-printing .cvs-tl ul li{text-wrap:pretty}
 html body.cv-printing .cvs-kpi{margin-top:22px!important}
 html body.cv-printing .cvs-av{width:110px!important;height:110px!important}
 }
@@ -862,7 +867,7 @@ html.l-en .hero-h1{font-size:min(clamp(30px,3.7vw,46px),9cqw);line-height:1.15}h
 nav.main .nl-m{display:none}@media(max-width:600px){nav.main .nl-d{display:none}nav.main .nl-m{display:inline}}
 html.l-en .mf text{font-size:11px}html.l-en .mf .t{font-size:12.5px}html.l-en .mf .s{font-size:10.5px}html.l-en .mf .lb{font-size:11px}html.l-en .mf .lg{font-size:10.5px}html.l-en .mf .v{font-size:15px}
 html.l-en .scale-bar{gap:5px;padding:12px 12px}html.l-en .scale-bar b{font-size:13px;flex:none}html.l-en .scale-bar span{font-size:12.5px;padding:3px 8px}
-html.l-en body.cv-printing .cvs{--cvz:.79}
+html.l-en body.cv-printing .cvs{--cvz:.83}
 .ptl .nl-m{display:none}@media(max-width:600px){.ptl .nl-d{display:none}.ptl .nl-m{display:inline}}
 html.l-en .cvs>header>img{display:none}
 html.l-en .cvs-hd>div>p:first-child{display:none}
