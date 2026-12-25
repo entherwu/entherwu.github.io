@@ -500,7 +500,7 @@ nav.main a.nav-cv:hover,nav.main a.nav-cv:focus-visible{background:#96adff;color
 #cvPrint[hidden]{display:none}#cvPrn{border:1px solid #6155F5;cursor:pointer;font:inherit;font-weight:700;background:#fff;color:#6155F5}#cvPrn:hover{background:#efeeff}.cv-act .btn{margin:0;min-width:84px;justify-content:center;text-align:center}#cvPrint{border:0;cursor:pointer;font:inherit;font-weight:700;background:#6155F5;color:#fff}#cvBrowserPrint{border:0;box-shadow:none;cursor:pointer;font:inherit;font-weight:700;background:#ecebff;color:#6155F5;transition:background .2s}#cvBrowserPrint:hover{background:#dcd9ff}
 .cvs{color-scheme:light;--c-ink:#141821;--c-mute:#5d6672;--c-line:#e4e6ee;--c-ac:#6155F5;--c-acs:#efeeff;max-width:794px;margin:0 auto;background:#fff;color:var(--c-ink);box-shadow:0 1px 2px #0000000d,0 18px 50px -20px #1a1f3a40;border-radius:4px;padding:52px 56px 48px;position:relative;overflow:hidden;font-size:13px;line-height:1.65}
 .cvs::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:linear-gradient(90deg,#4a5bd6,#7a3ad0 35%,#d9a6dc 62%,#c8424c)}
-.cvs-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:32px}.cvs-hd .cvs-av{width:110px;height:110px;margin-top:4px}.cvs-sum{margin:10px 0 0;max-width:540px;color:var(--c-mute);font-size:13px;line-height:1.8}@media(max-width:600px){.cvs-hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center}.cvs-id{display:contents}.cvs-id>*{grid-column:1}.cvs-hd .cvs-av{grid-column:2;grid-row:2/4;align-self:center;width:91px;height:91px;margin-top:0}.cvs-hd .cvs-sum{grid-column:1/-1;max-width:none}}
+.cvs-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:32px}.cvs-hd .cvs-av{width:110px;height:110px;margin-top:4px}.cvs-sum{margin:10px 0 0;max-width:540px;color:var(--c-mute);font-size:13px;line-height:1.8}@media(max-width:600px){.cvs-hd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 14px;align-items:center}.cvs-id{display:contents}.cvs-id>*{grid-column:1}.cvs-hd .cvs-av{grid-column:2;grid-row:1;align-self:center;width:91px;height:91px;margin-top:0}.cvs-hd .cvs-sum{grid-column:1/-1;max-width:none}}
 .cvs-role{margin:0 0 10px;font:600 10.5px/1 Geist,sans-serif;letter-spacing:.16em;color:var(--c-ac)}
 .cvs h3 .bm{display:inline-block;vertical-align:2px;margin-left:8px;padding:0 6px;border:1px solid var(--c-ac,#6155F5);border-radius:4px;font:600 10px/16px Geist,sans-serif;letter-spacing:.04em;color:var(--c-ac,#6155F5)}
 .cvs h1{margin:0;font-size:38px;line-height:1.1;letter-spacing:.02em;font-weight:400}
@@ -913,6 +913,10 @@ table.mkt td:first-child b{font-size:20px;line-height:1.4}
 .pn-card.all h3{font-size:20px}.pn-card.all p{font-size:15px}
 h3.phase{font-size:20px}
 @media(max-width:600px){.brief li p{font-size:15px}}
+
+/* CV name row (12/25): title sits right of the English name */
+.cvs-nm{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 20px}.cvs-nm .cvs-ti{margin:0}
+@media(max-width:600px){.cvs-nm{display:block}.cvs-nm .cvs-ti{margin:10px 0 0;word-break:keep-all}}
 </style>
 </head>
 <body>
@@ -1674,9 +1678,8 @@ h3.phase{font-size:20px}
 <article class="cvs" aria-label="吳凡舒 履歷">
 <header class="cvs-hd">
 <div class="cvs-id">
-<p class="cvs-role">PRODUCT OPERATIONS · MONETIZATION × INSIGHT</p>
-<h1>吳凡舒<span>Enther Wu</span></h1>
-<p class="cvs-ti">產品營運｜商業化思考 × 數據價值洞見</p>
+<div class="cvs-nm"><h1>吳凡舒<span>Enther Wu</span></h1>
+<p class="cvs-ti">產品營運｜商業化思考 × 數據價值洞見</p></div>
 <p class="cvs-sum">11 年 B2B2C 平台產品設計與營運經驗，近三年擔任出任務 Tasker 產品營運副理，與營運經理共同擔任 PO，帶領產品完成商業模式轉型。</p>
 </div>
 <img class="cvs-av" src="img/avatar.jpg" alt="" width="320" height="320">
