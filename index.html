@@ -602,10 +602,12 @@ body.cv-printing .rv{opacity:1!important;transform:none!important}
 html body.cv-printing .cv-page{padding:0!important;display:flex;justify-content:center}
 html body.cv-printing .cvs{page:cv;width:calc(210mm / var(--cvz,.87))!important;max-width:none!important;padding:44px 52px 0!important;font-size:13px!important;zoom:var(--cvz,.87)!important}
 html body.cv-printing .cvs-pro{grid-template-columns:200px minmax(0,1fr)!important;margin-top:24px!important}
-html body.cv-printing .cvs-grid{grid-template-columns:minmax(0,1fr) 222px!important;margin-top:28px!important}
-html body.cv-printing .cvs-p2{grid-template-columns:minmax(0,1fr) 222px!important;margin-top:26px!important;gap:36px!important}
-html body.cv-printing .cvs-pj{gap:12px!important}
-html body.cv-printing .cvs-pj li{padding:9px 12px!important}
+html body.cv-printing .cvs-grid{grid-template-columns:minmax(0,1fr) 250px!important;margin-top:28px!important}
+html body.cv-printing .cvs-p2{grid-template-columns:minmax(0,1fr) 250px!important;margin-top:26px!important;gap:36px!important}
+html body.cv-printing .cvs-pj{gap:12px!important;flex:1;grid-auto-rows:1fr;margin-bottom:4px}
+html body.cv-printing .cvs-p2m{display:flex;flex-direction:column}
+html body.cv-printing .cvs-pj span{text-wrap:pretty}
+html body.cv-printing .cvs-pj li{padding:7px 12px!important}
 html body.cv-printing .cvs-tk li{line-height:1.6!important}
 html body.cv-printing .cvs-tk b{margin-top:10px!important}
 html body.cv-printing .cvs-tk b:first-child{margin-top:0!important}
@@ -867,7 +869,7 @@ html.l-en .hero-h1{font-size:min(clamp(30px,3.7vw,46px),9cqw);line-height:1.15}h
 nav.main .nl-m{display:none}@media(max-width:600px){nav.main .nl-d{display:none}nav.main .nl-m{display:inline}}
 html.l-en .mf text{font-size:11px}html.l-en .mf .t{font-size:12.5px}html.l-en .mf .s{font-size:10.5px}html.l-en .mf .lb{font-size:11px}html.l-en .mf .lg{font-size:10.5px}html.l-en .mf .v{font-size:15px}
 html.l-en .scale-bar{gap:5px;padding:12px 12px}html.l-en .scale-bar b{font-size:13px;flex:none}html.l-en .scale-bar span{font-size:12.5px;padding:3px 8px}
-html.l-en body.cv-printing .cvs{--cvz:.83}
+html.l-en body.cv-printing .cvs{--cvz:.85}
 .ptl .nl-m{display:none}@media(max-width:600px){.ptl .nl-d{display:none}.ptl .nl-m{display:inline}}
 html.l-en .cvs>header>img{display:none}
 html.l-en .cvs-hd>div>p:first-child{display:none}
