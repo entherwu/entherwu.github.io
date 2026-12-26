@@ -41,7 +41,8 @@
     strategy: '案例 05 企業服務專區',
     research: '案例 06 產業白皮書',
     payment: '案例 07 第三方金流',
-    design: '案例 08 設計主管時期',
+    chickpt: '案例 08 小雞上工',
+    bear: '案例 09 518 熊班',
     cv: '履歷'
   };
   var isPaper = /\/whitepaper\.html$/.test(location.pathname);
