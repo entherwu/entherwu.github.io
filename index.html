@@ -230,12 +230,12 @@ html{scroll-padding-top:104px}
 .motion #v-home.on .hero-h1 span{color:transparent;animation:fx-shine 1.6s ease .7s both}
 .motion #v-home.on .hero-h1 span+span{animation-delay:.85s}
 @keyframes fx-shine{from{background-position:100% 0}to{background-position:0 0}}
-.rv{opacity:0;transform:translateY(22px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.rv{opacity:0;transform:translateY(12px);transition:opacity .45s cubic-bezier(.2,.7,.2,1),transform .45s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
 .rv.in{opacity:1;transform:none}
 .card{transition:border-color .25s,transform .25s,box-shadow .25s}
 .card:hover{box-shadow:0 14px 32px -18px #1b204060}
-.card.rv{transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),border-color .25s,box-shadow .25s}
-.card.rv.in{transition:opacity .7s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .25s,border-color .25s,box-shadow .25s}
+.card.rv{transition:opacity .45s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .45s cubic-bezier(.2,.7,.2,1) var(--d,0s),border-color .25s,box-shadow .25s}
+.card.rv.in{transition:opacity .45s cubic-bezier(.2,.7,.2,1) var(--d,0s),transform .25s,border-color .25s,box-shadow .25s}
 .btn{transition:transform .2s,background-color .2s,border-color .2s,box-shadow .2s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 8px 20px -10px #96adff99}
 .btn.ghost:hover{border-color:#96adff;box-shadow:none}
@@ -937,11 +937,13 @@ html.l-en .cvs-sum{max-width:none}
 .ifa-hd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;margin:8px 0 18px}.ifa-hd img{border-radius:12px;border:1px solid var(--line)}.ifa-hd p{margin:0 0 10px}.ifa-note{font-weight:700;color:var(--aq)}.ifa{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 20px}.ifa-c{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:18px 20px}.ifa-c b{font-size:16px;font-weight:700}.ifa-c i{font-style:normal;font-size:13px;color:var(--mute);margin-left:8px}.ifa-c p{font-size:15px;margin:6px 0 0;line-height:1.65}.ifa-c.on{grid-column:1/-1;border:1.5px solid var(--aq)}.ifa-tag{display:inline-block;font-size:13px;font-weight:600;color:#fff;background:var(--aq);border-radius:999px;padding:2px 10px;margin-right:10px;vertical-align:2px}@media (max-width:700px){.ifa-hd,.ifa{grid-template-columns:1fr}}
 .kano{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:8px 0 6px}.kano figure{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 16px 12px}.kano-t{font-size:16px;font-weight:700;color:var(--ink);margin:0 0 6px}.kano-svg{display:block;width:100%;height:auto;font-family:inherit}.kq-box{fill:none;stroke:var(--line)}.kq-o{fill:color-mix(in srgb,var(--aq) 9%,transparent)}.kq-mid{stroke:var(--line);stroke-dasharray:4 4}.kq-l{font-size:12px;fill:var(--mute)}.kq-lo{font-size:12px;font-weight:700;fill:var(--aq)}.kq-ax{font-size:11.5px;fill:var(--mute)}.kd circle{fill:#b6bec5;stroke:var(--paper);stroke-width:2}.kd text{font-size:11px;font-weight:700;fill:#fff}.kd.on circle{fill:var(--aq)}.kano-lg{list-style:none;padding:0;margin:10px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;font-size:13px;color:var(--mute)}.kano-lg li{display:flex;gap:6px;align-items:center;line-height:1.4}.kano-lg span{flex:none;width:18px;height:18px;border-radius:50%;background:#b6bec5;color:#fff;font-size:11px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}.kano-lg li.on{color:var(--ink);font-weight:600}.kano-lg li.on span{background:var(--aq)}.kano-k{font-size:13px;color:var(--mute);margin:0 0 14px;display:flex;align-items:center;gap:6px}.kd-on-dot{width:10px;height:10px;border-radius:50%;background:var(--aq)}@media (max-width:700px){.kano{grid-template-columns:1fr}}
 .scale-bar+h2{margin-top:44px}
+.view .body section{content-visibility:auto;contain-intrinsic-size:auto 1400px}
+#v-home>.band:not(.hero-band),#v-home>.band.alt{content-visibility:auto;contain-intrinsic-size:auto 1100px}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="#home"><img src="img/logo.png" alt="EW logo"><span>吳凡舒<span class="en"> Enther Wu</span></span></a>
+<a class="brand" href="#home"><img decoding="async" src="img/logo.png" alt="EW logo"><span>吳凡舒<span class="en"> Enther Wu</span></span></a>
 <nav class="main">
 <a href="#home-kpi" data-v="home-kpi"><span class="nl-d">關鍵成果</span><span class="nl-m">成果</span></a>
 <a href="#home-cases" data-v="home-cases"><span class="nl-d">精選專案</span><span class="nl-m">專案</span></a>
@@ -1137,7 +1139,7 @@ html.l-en .cvs-sum{max-width:none}
 <div><b>讓競爭狀況透明</b><span>專家出價時，可以看到目前最高出價、自己的排名與成功機率</span></div>
 <div><b>降低付費風險</b><span>案主 2 天內未回覆就返還額度，效期內可以循環使用</span></div>
 <div><b>保留免費提案</b><span>新手仍然可以累積接案紀錄，不會一開始就被擋在門外</span></div></div>
-<figure style="margin:0"><div class="shot"><div class="bar"><i></i><i></i><i></i>加值服務總覽頁</div><div class="sc"><img src="img/tg1.webp" alt="出任務加值服務總覽頁" loading="lazy"></div></div><figcaption>對外產品頁：比較 TaskerGo 與自動推廣，協助專家選擇適合的方案</figcaption></figure></div>
+<figure style="margin:0"><div class="shot"><div class="bar"><i></i><i></i><i></i>加值服務總覽頁</div><div class="sc"><img decoding="async" src="img/tg1.webp" srcset="img/sm/tg1.webp 1440w, img/tg1.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="出任務加值服務總覽頁" loading="lazy"></div></div><figcaption>對外產品頁：比較 TaskerGo 與自動推廣，協助專家選擇適合的方案</figcaption></figure></div>
 <h3>制度取捨：選擇了什麼，放棄了什麼</h3>
 <div class="tw"><table class="hz"><thead><tr><th>選擇</th><th>放棄</th><th>理由</th></tr></thead><tbody>
 <tr><td>彈性競價</td><td>固定單價的簡單易懂</td><td>高價值案件的價格，才能反映真實的市場需求</td></tr>
@@ -1161,7 +1163,7 @@ html.l-en .cvs-sum{max-width:none}
 <p>上線 7 週後（2026/03 月會）檢視，我們發現三個問題。第一，平均出價只比底價高 4.6%，專家多半只出底價，競價沒有真正發生。第二，專家提案的速度變慢，從 0.2 小時拉長到 2.2 小時。第三，專家付費之後，主動回報成交的動機下降。接下來 4 個月，我從營運數據定位問題，向團隊提出調整方向，與營運經理決議後，再由 PM 規劃成規格，逐一修正。</p>
 <div class="tw"><table class="hz"><thead><tr><th>日期</th><th>動作</th><th>結果</th></tr></thead><tbody id="iterT"></tbody></table></div>
 <p>針對競價拉不高價格的問題，我建議參考關鍵字廣告的邏輯，推出「自動提案」：專家不必逐案手動出價，只要選擇精準、高效、全力三種策略之一，系統就會依配對分數推薦，案主閱讀後才扣點。這樣一來，定價的主導權就回到平台，不再只依賴專家手動出價。</p>
-<figure><div class="shot"><div class="bar"><i></i><i></i><i></i>自動推廣產品頁</div><div class="sc"><img src="img/tg3.webp" alt="自動推廣產品頁" loading="lazy"></div></div></figure></section>
+<figure><div class="shot"><div class="bar"><i></i><i></i><i></i>自動推廣產品頁</div><div class="sc"><img decoding="async" src="img/tg3.webp" srcset="img/sm/tg3.webp 1440w, img/tg3.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="自動推廣產品頁" loading="lazy"></div></div></figure></section>
 <section><h2>成果：提案變少，但每次對話更有機會成交</h2>
 <div class="tw"><table><thead><tr><th>指標（2025 下半年 → 2026 上半年）</th><th class="r">之前</th><th class="r">之後</th><th class="r">變化</th></tr></thead><tbody>
 <tr><td>免費諮詢佔比</td><td class="r">44.7%</td><td class="r">6.1%</td><td class="r up">-86.4%</td></tr>
@@ -1206,7 +1208,7 @@ html.l-en .cvs-sum{max-width:none}
 <tr><td>B 級</td><td class="r">840</td><td class="r">43.8</td><td class="r">4.65</td><td class="r">78.7%</td></tr>
 <tr><td>新人</td><td class="r">7,312</td><td class="r">9.2</td><td class="r">3.53</td><td class="r">46.6%</td></tr></tbody></table></div>
 <p>分級之後，問題變得很清楚：新人佔 8 成以上，回覆率卻只有 46.6%，連帶影響案主對平台的信任。所以我們同步調整曝光規則：60 天未登入的專家自動隱藏，新人需達到門檻，才會列入公開搜尋。</p>
-<figure><div class="shot"><div class="bar"><i></i><i></i><i></i>TOP 專家列表</div><div class="sc"><img src="img/top-expert-b.webp" alt="TOP 專家列表：TOP 等級標示、評價與回覆率" loading="lazy" style="background:#fff"></div></div><figcaption>案主可以直接看到 TOP 等級標示、評價、回覆率與專案完成率</figcaption></figure></section>
+<figure><div class="shot"><div class="bar"><i></i><i></i><i></i>TOP 專家列表</div><div class="sc"><img decoding="async" src="img/top-expert-b.webp" srcset="img/sm/top-expert-b.webp 1440w, img/top-expert-b.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="TOP 專家列表：TOP 等級標示、評價與回覆率" loading="lazy" style="background:#fff"></div></div><figcaption>案主可以直接看到 TOP 等級標示、評價、回覆率與專案完成率</figcaption></figure></section>
 <section><h2>解法二：優先派發，好案件先給好專家</h2>
 <p>我向團隊提出「分池」的方向，討論後決議：長期合作、急件、需開發票、Email 已驗證的高階案件，先以簡訊與推播派給近三個月有成交、檔案完整度 70% 以上的專家；刊登滿 72 小時，或滿 4 小時但提案少於 3 人，再開放給所有專家。案主的手機號碼，也只開放給前 5 名提案的專家。</p>
 <p>分池實驗（2025/09–10）的結果，優先池成交率 36.0%，一般池 31.8%。差距雖然沒有達到原先設定的 2–3 倍，但確認了一個重要的假設：搶先權有價值，專家也願意為此付費。我與營運經理據此決議，以「搶先提案」作為 TaskerGo 競價模式的基礎。</p>
@@ -1251,7 +1253,7 @@ html.l-en .cvs-sum{max-width:none}
 <div class="kpis" style="margin-bottom:32px"><div><b>NT$8.2 萬</b><span>首月營收（7 月，上線 9 天）</span></div><div><b>NT$26.0 萬</b><span>次月營收（8 月，+216%）</span></div><div><b>70 人</b><span>上線滿月付費訂閱</span></div><div><b>+9.4%</b><span>上線後全站點數購買營收，未受訂閱影響</span></div></div>
 <section><h2>方案設計：三種方案，對應三種曝光權益</h2>
 <p>專家可以依需求選擇月、季、年方案，方案越長，作品的曝光機會、可被案主詢問的次數與加贈的推廣就越多。我們也把定價表和「為什麼需要訂閱方案」的說明放在同一頁，降低專家的選擇成本。</p>
-<figure><div class="shot"><div class="bar"><i></i><i></i><i></i>訂閱方案頁</div><div class="sc"><img src="img/sub2.webp" alt="專家曝光訂閱方案頁" loading="lazy"></div></div></figure>
+<figure><div class="shot"><div class="bar"><i></i><i></i><i></i>訂閱方案頁</div><div class="sc"><img decoding="async" src="img/sub2.webp" srcset="img/sm/sub2.webp 1440w, img/sub2.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="專家曝光訂閱方案頁" loading="lazy"></div></div></figure>
 <h3>定價推導：價格是怎麼訂出來的</h3>
 <p>定價分三步推導。第一步，以過去的訂閱方案作為價格參考：2023 年有 388、588、1,300 三種月費，平均約 NT$759。第二步，乘以 1.5 後約為 NT$1,140，再取整為比較好記的 NT$1,080。第三步，讓方案贈送的點數對齊 TaskerGo 額度，並用綁約折扣拉出三個價格級距。</p>
 <div class="flow-wrap"><figure class="flow price" aria-label="訂閱制定價推導：歷史月費平均乘以 1.5 後取整得到月方案，季方案 82 折、年方案 72 折">
@@ -1348,49 +1350,49 @@ html.l-en .cvs-sum{max-width:none}
 <section><h2>對外成果：產業白皮書</h2>
 <p>我們把研究中與市場相關的內容，整理成 43 頁的《2025 台灣外包接案產業白皮書》，分成案主數據、案主案例、接案者數據、接案者案例與結語五章。例如站上數據顯示，2024 年外包案件數比前一年增加 12%，案件預算成長 31%，代表企業對外包的需求持續提升。</p>
 <div class="gal" id="gal" tabindex="0" aria-label="白皮書全 43 頁">
-<figure><a class="wp-open" href="whitepaper.html#p1" aria-label="開新分頁閱讀白皮書第 1 頁"><img src="img/wp1.webp" alt="白皮書第 1 頁：封面" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>01／43　封面</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p2" aria-label="開新分頁閱讀白皮書第 2 頁"><img src="img/wp2.webp" alt="白皮書第 2 頁：前言" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>02／43　前言</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p3" aria-label="開新分頁閱讀白皮書第 3 頁"><img src="img/wp3.webp" alt="白皮書第 3 頁：目錄" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>03／43　目錄</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p4" aria-label="開新分頁閱讀白皮書第 4 頁"><img src="img/wp4.webp" alt="白皮書第 4 頁：第 1 章｜案主端：數據分析" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>04／43　第 1 章｜案主端：數據分析</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p5" aria-label="開新分頁閱讀白皮書第 5 頁"><img src="img/wp5.webp" alt="白皮書第 5 頁：外包市場與企業需求息息相關" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>05／43　外包市場與企業需求息息相關</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p6" aria-label="開新分頁閱讀白皮書第 6 頁"><img src="img/wp6.webp" alt="白皮書第 6 頁：企業持續擴大外包市場" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>06／43　企業持續擴大外包市場</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p7" aria-label="開新分頁閱讀白皮書第 7 頁"><img src="img/wp7.webp" alt="白皮書第 7 頁：外包案件的高峰月份" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>07／43　外包案件的高峰月份</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p8" aria-label="開新分頁閱讀白皮書第 8 頁"><img src="img/wp8.webp" alt="白皮書第 8 頁：企業找外包的原因（1）" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>08／43　企業找外包的原因（1）</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p9" aria-label="開新分頁閱讀白皮書第 9 頁"><img src="img/wp9.webp" alt="白皮書第 9 頁：企業找外包的原因（2）" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>09／43　企業找外包的原因（2）</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p10" aria-label="開新分頁閱讀白皮書第 10 頁"><img src="img/wp10.webp" alt="白皮書第 10 頁：外包數量：2024 五大熱門類別（1）" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>10／43　外包數量：2024 五大熱門類別（1）</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p11" aria-label="開新分頁閱讀白皮書第 11 頁"><img src="img/wp11.webp" alt="白皮書第 11 頁：外包數量：2024 五大熱門類別（2）" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>11／43　外包數量：2024 五大熱門類別（2）</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p12" aria-label="開新分頁閱讀白皮書第 12 頁"><img src="img/wp12.webp" alt="白皮書第 12 頁：外包預算：2024 高預算外包產業" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>12／43　外包預算：2024 高預算外包產業</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p13" aria-label="開新分頁閱讀白皮書第 13 頁"><img src="img/wp13.webp" alt="白皮書第 13 頁：外包預算：去年同期比較" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>13／43　外包預算：去年同期比較</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p14" aria-label="開新分頁閱讀白皮書第 14 頁"><img src="img/wp14.webp" alt="白皮書第 14 頁：外包預算：翻譯寫作類別僅韓文逆風狂飆" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>14／43　外包預算：翻譯寫作類別僅韓文逆風狂飆</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p15" aria-label="開新分頁閱讀白皮書第 15 頁"><img src="img/wp15.webp" alt="白皮書第 15 頁：案主重視什麼？" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>15／43　案主重視什麼？</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p16" aria-label="開新分頁閱讀白皮書第 16 頁"><img src="img/wp16.webp" alt="白皮書第 16 頁：長期合作重視什麼？" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>16／43　長期合作重視什麼？</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p17" aria-label="開新分頁閱讀白皮書第 17 頁"><img src="img/wp17.webp" alt="白皮書第 17 頁：站內訊息熱門時段和發案巔峰" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>17／43　站內訊息熱門時段和發案巔峰</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p18" aria-label="開新分頁閱讀白皮書第 18 頁"><img src="img/wp18.webp" alt="白皮書第 18 頁：第 2 章｜案主端：案例分享" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>18／43　第 2 章｜案主端：案例分享</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p19" aria-label="開新分頁閱讀白皮書第 19 頁"><img src="img/wp19.webp" alt="白皮書第 19 頁：案例分享：企業案主 A 訪談" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>19／43　案例分享：企業案主 A 訪談</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p20" aria-label="開新分頁閱讀白皮書第 20 頁"><img src="img/wp20.webp" alt="白皮書第 20 頁：案例分享：企業案主 A 訪談洞察" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>20／43　案例分享：企業案主 A 訪談洞察</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p21" aria-label="開新分頁閱讀白皮書第 21 頁"><img src="img/wp21.webp" alt="白皮書第 21 頁：案例分享：企業案主 B 訪談" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>21／43　案例分享：企業案主 B 訪談</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p22" aria-label="開新分頁閱讀白皮書第 22 頁"><img src="img/wp22.webp" alt="白皮書第 22 頁：案例分享：企業案主 B 訪談洞察" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>22／43　案例分享：企業案主 B 訪談洞察</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p23" aria-label="開新分頁閱讀白皮書第 23 頁"><img src="img/wp23.webp" alt="白皮書第 23 頁：第 3 章｜接案端：數據分析" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>23／43　第 3 章｜接案端：數據分析</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p24" aria-label="開新分頁閱讀白皮書第 24 頁"><img src="img/wp24.webp" alt="白皮書第 24 頁：接案族群人口屬性" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>24／43　接案族群人口屬性</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p25" aria-label="開新分頁閱讀白皮書第 25 頁"><img src="img/wp25.webp" alt="白皮書第 25 頁：上班族兼職接案原因" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>25／43　上班族兼職接案原因</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p26" aria-label="開新分頁閱讀白皮書第 26 頁"><img src="img/wp26.webp" alt="白皮書第 26 頁：上班族兼職最賺錢的類別（1）" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>26／43　上班族兼職最賺錢的類別（1）</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p27" aria-label="開新分頁閱讀白皮書第 27 頁"><img src="img/wp27.webp" alt="白皮書第 27 頁：上班族兼職最賺錢的類別（2）" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>27／43　上班族兼職最賺錢的類別（2）</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p28" aria-label="開新分頁閱讀白皮書第 28 頁"><img src="img/wp28.webp" alt="白皮書第 28 頁：全職接案者收入狀態（1）" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>28／43　全職接案者收入狀態（1）</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p29" aria-label="開新分頁閱讀白皮書第 29 頁"><img src="img/wp29.webp" alt="白皮書第 29 頁：全職接案者收入狀態（2）" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>29／43　全職接案者收入狀態（2）</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p30" aria-label="開新分頁閱讀白皮書第 30 頁"><img src="img/wp30.webp" alt="白皮書第 30 頁：多人接案團隊的內部樣貌" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>30／43　多人接案團隊的內部樣貌</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p31" aria-label="開新分頁閱讀白皮書第 31 頁"><img src="img/wp31.webp" alt="白皮書第 31 頁：競爭最激烈的類別" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>31／43　競爭最激烈的類別</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p32" aria-label="開新分頁閱讀白皮書第 32 頁"><img src="img/wp32.webp" alt="白皮書第 32 頁：接案者重視的條件" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>32／43　接案者重視的條件</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p33" aria-label="開新分頁閱讀白皮書第 33 頁"><img src="img/wp33.webp" alt="白皮書第 33 頁：第 4 章｜接案端：案例分享" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>33／43　第 4 章｜接案端：案例分享</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p34" aria-label="開新分頁閱讀白皮書第 34 頁"><img src="img/wp34.webp" alt="白皮書第 34 頁：案例分享：接案者 C 訪談" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>34／43　案例分享：接案者 C 訪談</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p35" aria-label="開新分頁閱讀白皮書第 35 頁"><img src="img/wp35.webp" alt="白皮書第 35 頁：案例分享：接案者 C 訪談洞察" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>35／43　案例分享：接案者 C 訪談洞察</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p36" aria-label="開新分頁閱讀白皮書第 36 頁"><img src="img/wp36.webp" alt="白皮書第 36 頁：案例分享：接案者 D 訪談" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>36／43　案例分享：接案者 D 訪談</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p37" aria-label="開新分頁閱讀白皮書第 37 頁"><img src="img/wp37.webp" alt="白皮書第 37 頁：案例分享：接案者 D 訪談洞察" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>37／43　案例分享：接案者 D 訪談洞察</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p38" aria-label="開新分頁閱讀白皮書第 38 頁"><img src="img/wp38.webp" alt="白皮書第 38 頁：案例分享：接案者 E 訪談" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>38／43　案例分享：接案者 E 訪談</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p39" aria-label="開新分頁閱讀白皮書第 39 頁"><img src="img/wp39.webp" alt="白皮書第 39 頁：案例分享：接案者 E 訪談洞察" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>39／43　案例分享：接案者 E 訪談洞察</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p40" aria-label="開新分頁閱讀白皮書第 40 頁"><img src="img/wp40.webp" alt="白皮書第 40 頁：第 5 章｜結語" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>40／43　第 5 章｜結語</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p41" aria-label="開新分頁閱讀白皮書第 41 頁"><img src="img/wp41.webp" alt="白皮書第 41 頁：結語：擁抱數位世代的共生之路" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>41／43　結語：擁抱數位世代的共生之路</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p42" aria-label="開新分頁閱讀白皮書第 42 頁"><img src="img/wp42.webp" alt="白皮書第 42 頁：感謝所有參與問卷的你們" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>42／43　感謝所有參與問卷的你們</figcaption></figure>
-<figure><a class="wp-open" href="whitepaper.html#p43" aria-label="開新分頁閱讀白皮書第 43 頁"><img src="img/wp43.webp" alt="白皮書第 43 頁：封底" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>43／43　封底</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p1" aria-label="開新分頁閱讀白皮書第 1 頁"><img src="img/wp1.webp" srcset="img/sm/wp1.webp 1440w, img/wp1.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 1 頁：封面" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>01／43　封面</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p2" aria-label="開新分頁閱讀白皮書第 2 頁"><img src="img/wp2.webp" srcset="img/sm/wp2.webp 1440w, img/wp2.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 2 頁：前言" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>02／43　前言</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p3" aria-label="開新分頁閱讀白皮書第 3 頁"><img src="img/wp3.webp" srcset="img/sm/wp3.webp 1440w, img/wp3.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 3 頁：目錄" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>03／43　目錄</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p4" aria-label="開新分頁閱讀白皮書第 4 頁"><img src="img/wp4.webp" srcset="img/sm/wp4.webp 1440w, img/wp4.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 4 頁：第 1 章｜案主端：數據分析" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>04／43　第 1 章｜案主端：數據分析</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p5" aria-label="開新分頁閱讀白皮書第 5 頁"><img src="img/wp5.webp" srcset="img/sm/wp5.webp 1440w, img/wp5.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 5 頁：外包市場與企業需求息息相關" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>05／43　外包市場與企業需求息息相關</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p6" aria-label="開新分頁閱讀白皮書第 6 頁"><img src="img/wp6.webp" srcset="img/sm/wp6.webp 1440w, img/wp6.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 6 頁：企業持續擴大外包市場" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>06／43　企業持續擴大外包市場</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p7" aria-label="開新分頁閱讀白皮書第 7 頁"><img src="img/wp7.webp" srcset="img/sm/wp7.webp 1440w, img/wp7.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 7 頁：外包案件的高峰月份" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>07／43　外包案件的高峰月份</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p8" aria-label="開新分頁閱讀白皮書第 8 頁"><img src="img/wp8.webp" srcset="img/sm/wp8.webp 1440w, img/wp8.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 8 頁：企業找外包的原因（1）" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>08／43　企業找外包的原因（1）</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p9" aria-label="開新分頁閱讀白皮書第 9 頁"><img src="img/wp9.webp" srcset="img/sm/wp9.webp 1440w, img/wp9.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 9 頁：企業找外包的原因（2）" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>09／43　企業找外包的原因（2）</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p10" aria-label="開新分頁閱讀白皮書第 10 頁"><img src="img/wp10.webp" srcset="img/sm/wp10.webp 1440w, img/wp10.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 10 頁：外包數量：2024 五大熱門類別（1）" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>10／43　外包數量：2024 五大熱門類別（1）</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p11" aria-label="開新分頁閱讀白皮書第 11 頁"><img src="img/wp11.webp" srcset="img/sm/wp11.webp 1440w, img/wp11.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 11 頁：外包數量：2024 五大熱門類別（2）" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>11／43　外包數量：2024 五大熱門類別（2）</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p12" aria-label="開新分頁閱讀白皮書第 12 頁"><img src="img/wp12.webp" srcset="img/sm/wp12.webp 1440w, img/wp12.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 12 頁：外包預算：2024 高預算外包產業" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>12／43　外包預算：2024 高預算外包產業</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p13" aria-label="開新分頁閱讀白皮書第 13 頁"><img src="img/wp13.webp" srcset="img/sm/wp13.webp 1440w, img/wp13.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 13 頁：外包預算：去年同期比較" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>13／43　外包預算：去年同期比較</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p14" aria-label="開新分頁閱讀白皮書第 14 頁"><img src="img/wp14.webp" srcset="img/sm/wp14.webp 1440w, img/wp14.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 14 頁：外包預算：翻譯寫作類別僅韓文逆風狂飆" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>14／43　外包預算：翻譯寫作類別僅韓文逆風狂飆</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p15" aria-label="開新分頁閱讀白皮書第 15 頁"><img src="img/wp15.webp" srcset="img/sm/wp15.webp 1440w, img/wp15.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 15 頁：案主重視什麼？" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>15／43　案主重視什麼？</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p16" aria-label="開新分頁閱讀白皮書第 16 頁"><img src="img/wp16.webp" srcset="img/sm/wp16.webp 1440w, img/wp16.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 16 頁：長期合作重視什麼？" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>16／43　長期合作重視什麼？</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p17" aria-label="開新分頁閱讀白皮書第 17 頁"><img src="img/wp17.webp" srcset="img/sm/wp17.webp 1440w, img/wp17.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 17 頁：站內訊息熱門時段和發案巔峰" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>17／43　站內訊息熱門時段和發案巔峰</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p18" aria-label="開新分頁閱讀白皮書第 18 頁"><img src="img/wp18.webp" srcset="img/sm/wp18.webp 1440w, img/wp18.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 18 頁：第 2 章｜案主端：案例分享" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>18／43　第 2 章｜案主端：案例分享</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p19" aria-label="開新分頁閱讀白皮書第 19 頁"><img src="img/wp19.webp" srcset="img/sm/wp19.webp 1440w, img/wp19.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 19 頁：案例分享：企業案主 A 訪談" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>19／43　案例分享：企業案主 A 訪談</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p20" aria-label="開新分頁閱讀白皮書第 20 頁"><img src="img/wp20.webp" srcset="img/sm/wp20.webp 1440w, img/wp20.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 20 頁：案例分享：企業案主 A 訪談洞察" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>20／43　案例分享：企業案主 A 訪談洞察</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p21" aria-label="開新分頁閱讀白皮書第 21 頁"><img src="img/wp21.webp" srcset="img/sm/wp21.webp 1440w, img/wp21.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 21 頁：案例分享：企業案主 B 訪談" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>21／43　案例分享：企業案主 B 訪談</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p22" aria-label="開新分頁閱讀白皮書第 22 頁"><img src="img/wp22.webp" srcset="img/sm/wp22.webp 1440w, img/wp22.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 22 頁：案例分享：企業案主 B 訪談洞察" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>22／43　案例分享：企業案主 B 訪談洞察</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p23" aria-label="開新分頁閱讀白皮書第 23 頁"><img src="img/wp23.webp" srcset="img/sm/wp23.webp 1440w, img/wp23.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 23 頁：第 3 章｜接案端：數據分析" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>23／43　第 3 章｜接案端：數據分析</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p24" aria-label="開新分頁閱讀白皮書第 24 頁"><img src="img/wp24.webp" srcset="img/sm/wp24.webp 1440w, img/wp24.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 24 頁：接案族群人口屬性" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>24／43　接案族群人口屬性</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p25" aria-label="開新分頁閱讀白皮書第 25 頁"><img src="img/wp25.webp" srcset="img/sm/wp25.webp 1440w, img/wp25.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 25 頁：上班族兼職接案原因" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>25／43　上班族兼職接案原因</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p26" aria-label="開新分頁閱讀白皮書第 26 頁"><img src="img/wp26.webp" srcset="img/sm/wp26.webp 1440w, img/wp26.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 26 頁：上班族兼職最賺錢的類別（1）" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>26／43　上班族兼職最賺錢的類別（1）</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p27" aria-label="開新分頁閱讀白皮書第 27 頁"><img src="img/wp27.webp" srcset="img/sm/wp27.webp 1440w, img/wp27.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 27 頁：上班族兼職最賺錢的類別（2）" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>27／43　上班族兼職最賺錢的類別（2）</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p28" aria-label="開新分頁閱讀白皮書第 28 頁"><img src="img/wp28.webp" srcset="img/sm/wp28.webp 1440w, img/wp28.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 28 頁：全職接案者收入狀態（1）" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>28／43　全職接案者收入狀態（1）</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p29" aria-label="開新分頁閱讀白皮書第 29 頁"><img src="img/wp29.webp" srcset="img/sm/wp29.webp 1440w, img/wp29.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 29 頁：全職接案者收入狀態（2）" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>29／43　全職接案者收入狀態（2）</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p30" aria-label="開新分頁閱讀白皮書第 30 頁"><img src="img/wp30.webp" srcset="img/sm/wp30.webp 1440w, img/wp30.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 30 頁：多人接案團隊的內部樣貌" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>30／43　多人接案團隊的內部樣貌</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p31" aria-label="開新分頁閱讀白皮書第 31 頁"><img src="img/wp31.webp" srcset="img/sm/wp31.webp 1440w, img/wp31.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 31 頁：競爭最激烈的類別" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>31／43　競爭最激烈的類別</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p32" aria-label="開新分頁閱讀白皮書第 32 頁"><img src="img/wp32.webp" srcset="img/sm/wp32.webp 1440w, img/wp32.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 32 頁：接案者重視的條件" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>32／43　接案者重視的條件</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p33" aria-label="開新分頁閱讀白皮書第 33 頁"><img src="img/wp33.webp" srcset="img/sm/wp33.webp 1440w, img/wp33.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 33 頁：第 4 章｜接案端：案例分享" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>33／43　第 4 章｜接案端：案例分享</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p34" aria-label="開新分頁閱讀白皮書第 34 頁"><img src="img/wp34.webp" srcset="img/sm/wp34.webp 1440w, img/wp34.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 34 頁：案例分享：接案者 C 訪談" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>34／43　案例分享：接案者 C 訪談</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p35" aria-label="開新分頁閱讀白皮書第 35 頁"><img src="img/wp35.webp" srcset="img/sm/wp35.webp 1440w, img/wp35.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 35 頁：案例分享：接案者 C 訪談洞察" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>35／43　案例分享：接案者 C 訪談洞察</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p36" aria-label="開新分頁閱讀白皮書第 36 頁"><img src="img/wp36.webp" srcset="img/sm/wp36.webp 1440w, img/wp36.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 36 頁：案例分享：接案者 D 訪談" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>36／43　案例分享：接案者 D 訪談</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p37" aria-label="開新分頁閱讀白皮書第 37 頁"><img src="img/wp37.webp" srcset="img/sm/wp37.webp 1440w, img/wp37.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 37 頁：案例分享：接案者 D 訪談洞察" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>37／43　案例分享：接案者 D 訪談洞察</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p38" aria-label="開新分頁閱讀白皮書第 38 頁"><img src="img/wp38.webp" srcset="img/sm/wp38.webp 1440w, img/wp38.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 38 頁：案例分享：接案者 E 訪談" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>38／43　案例分享：接案者 E 訪談</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p39" aria-label="開新分頁閱讀白皮書第 39 頁"><img src="img/wp39.webp" srcset="img/sm/wp39.webp 1440w, img/wp39.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 39 頁：案例分享：接案者 E 訪談洞察" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>39／43　案例分享：接案者 E 訪談洞察</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p40" aria-label="開新分頁閱讀白皮書第 40 頁"><img src="img/wp40.webp" srcset="img/sm/wp40.webp 1440w, img/wp40.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 40 頁：第 5 章｜結語" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>40／43　第 5 章｜結語</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p41" aria-label="開新分頁閱讀白皮書第 41 頁"><img src="img/wp41.webp" srcset="img/sm/wp41.webp 1440w, img/wp41.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 41 頁：結語：擁抱數位世代的共生之路" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>41／43　結語：擁抱數位世代的共生之路</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p42" aria-label="開新分頁閱讀白皮書第 42 頁"><img src="img/wp42.webp" srcset="img/sm/wp42.webp 1440w, img/wp42.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 42 頁：感謝所有參與問卷的你們" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>42／43　感謝所有參與問卷的你們</figcaption></figure>
+<figure><a class="wp-open" href="whitepaper.html#p43" aria-label="開新分頁閱讀白皮書第 43 頁"><img src="img/wp43.webp" srcset="img/sm/wp43.webp 1440w, img/wp43.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="白皮書第 43 頁：封底" width="2000" height="1125" loading="lazy" decoding="async"></a><figcaption>43／43　封底</figcaption></figure>
 </div>
 <div class="galnav"><button type="button" id="gp" aria-label="上一頁">←</button><button type="button" id="gn" aria-label="下一頁">→</button><a class="wp-full" href="whitepaper.html">點擊閱讀完整白皮書 ↗</a></div>
 <h3>研究成果再利用：從問卷回饋禮，延伸為行銷素材</h3>
@@ -1499,7 +1501,7 @@ html.l-en .cvs-sum{max-width:none}
 <section><h2>做法：先選對類別，再用案主熟悉的語言設計頁面</h2>
 <p>第一波先觀察平面設計、會計記帳、法律事務三個類別。上線第二個月，平面設計與會計記帳的 Google Ads 點擊量分別成長到 1,976 與 625，法律事務則從 114 降到 74。我據此向行銷與營運經理提出建議，決議先把資源集中在前兩個類別。</p>
 <p>頁面內容依照案主的真實情境設計。以會計記帳為例，開頭就點出「老闆對記帳一竅不通」、「一人公司事情做不完」、「不知道如何合法節稅」三種痛點，再用幾個簡單的問題釐清需求（服務類型、公司年營業額），最後以「免費取得報價」完成發案。</p>
-<figure><div class="shot"><div class="bar"><i></i><i></i><i></i>企業服務專區｜會計記帳</div><div class="sc"><img src="img/ent-accounting.jpg" alt="會計記帳企業服務頁：分步問答與案主痛點情境" loading="lazy" style="background:#fff"></div></div><figcaption>用分步問答釐清需求，搭配案主常見的三種情境</figcaption></figure></section>
+<figure><div class="shot"><div class="bar"><i></i><i></i><i></i>企業服務專區｜會計記帳</div><div class="sc"><img decoding="async" src="img/ent-accounting.jpg" alt="會計記帳企業服務頁：分步問答與案主痛點情境" loading="lazy" style="background:#fff"></div></div><figcaption>用分步問答釐清需求，搭配案主常見的三種情境</figcaption></figure></section>
 <section><h2>成效：企業服務頁的發案轉換持續領先</h2>
 <p>2025 年 2 月開工後 19 天，企業外包入口帶進 66 件案件，日均案件數比去年同期成長 11%，AI 詢價與企業外包也開始吸引到新的發案族群。我們在 2025 年 5 月與 8 月比較廣告導流的三個登陸頁，兩次都是企業服務頁的轉換率最高。</p>
 <div class="tw"><table><thead><tr><th>登陸頁</th><th class="r">2025/05 轉換率</th><th class="r">轉換成本</th><th class="r">2025/08 轉換率</th><th class="r">轉換成本</th></tr></thead><tbody>
@@ -1510,7 +1512,7 @@ html.l-en .cvs-sum{max-width:none}
 <section><h2>轉折：AI 應用專區的成長不如預期</h2>
 <p>會計記帳的情境頁有了成效，但市場也在變化。OpenAI、Claude Code 等 AI 工具快速普及，部分原本會委外的軟體開發需求被 AI 取代，站上這類案量開始萎縮。我當時判斷，這些需求不會消失，而是會變成「企業想導入 AI，卻不知道從哪裡開始」，所以提議把企業服務延伸到 AI 應用，承接想透過 AI 轉型的中小企業。</p>
 <p>提案時，我們以站上的廣告數據排定優先順序：企業服務頁的轉換率 4.00%、轉換成本 NT$844，都優於找服務與找專家。2025 年 5 月底定案推動「AI 賦能」專區，9 月正式上線。頁面沿用情境式發案的做法，也邀請業界 AI 專家成為官方合作夥伴，提高企業主的信任感。</p>
-<figure><div class="shot"><div class="bar"><i></i><i></i><i></i>企業服務專區｜AI 賦能</div><div class="sc"><img src="img/ent-ai.webp" alt="AI 賦能企業服務頁：情境案例、適合導入 AI 的角色與五種 AI 服務入口" loading="lazy" style="background:#fff"></div></div><figcaption>AI 賦能專區：用情境案例與五種服務入口，引導企業主提出 AI 需求</figcaption></figure>
+<figure><div class="shot"><div class="bar"><i></i><i></i><i></i>企業服務專區｜AI 賦能</div><div class="sc"><img decoding="async" src="img/ent-ai.webp" srcset="img/sm/ent-ai.webp 1440w, img/ent-ai.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="AI 賦能企業服務頁：情境案例、適合導入 AI 的角色與五種 AI 服務入口" loading="lazy" style="background:#fff"></div></div><figcaption>AI 賦能專區：用情境案例與五種服務入口，引導企業主提出 AI 需求</figcaption></figure>
 <p>但上線之後，成長相當有限。頁面上的發案點擊，從 2025 年 9 月的 61 次，一路降到 2026 年 3 月的 2 次；全站 AI 相關案件每月維持在 43～85 件，沒有明顯成長。後來訪談企業主才發現，問題不在頁面本身。AI 應用在台灣的軟硬體市場還在發展階段，多數企業主只知道「應該要用 AI」，卻說不出具體要解決什麼，預算也難以抓定，自然很難委外找人。</p>
 <div class="note"><b>學到的事</b>：當案主自己都還不清楚需求時，頁面引導做得再好，效果也有限。與其請用戶購買「AI 轉型」，不如先提供一個看得懂、估得出價格的具體服務。</div></section>
 <section><h2>後續跟進：把 AI 拆成具體服務，流量回到新高</h2>
@@ -1615,7 +1617,7 @@ html.l-en .cvs-sum{max-width:none}
 <section>
 
 <div class="case-meta"><p>2018.03 – 2018.07｜兼職媒合 App｜負責角色：UX（時任設計主管），負責設計決策，並親自執行需求研調、使用者訪談、UX 分析與 Kano 分析。</p><ul class="credits" aria-label="團隊分工"><li><span>產品企劃</span>Doris Zeng</li><li><span>介面設計</span>Bonz Liu</li><li><span>角色設計</span>Chamin Lin</li></ul></div>
-<img src="img/chick.webp" alt="小雞上工" style="border-radius:12px;margin:6px 0 4px" loading="lazy">
+<img decoding="async" src="img/chick.webp" srcset="img/sm/chick.webp 1440w, img/chick.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="小雞上工" style="border-radius:12px;margin:6px 0 4px" loading="lazy">
 <div class="scale-bar"><b>產品至今規模</b><span>App 日活躍約 10 萬</span><span>iOS 商業類第 5–8 名</span><span>單日營收最高 NT$106.3 萬</span><span>日均新註冊約 1,000 人</span><span>日均主動應徵約 1.3 萬次</span></div>
 <h2>背景與商業問題</h2>
 <p>2018 年的兼職市場，以競品「打工趣」市佔最大。當時小雞上工（原 518 找打工）想吸引更多大學生用戶、擴大市佔率，也在尋找轉型的切入點。問題是，求職者與企業兩端能優化的地方太多，開發資源卻只夠在一季內，做好一件對營運有價值的事。</p>
@@ -1625,13 +1627,13 @@ html.l-en .cvs-sum{max-width:none}
 <h3>決策一：先研究，再定題</h3>
 <p>我建議團隊先不從功能清單開始，而是花兩週訪談競品用戶（33 位打工趣真實用戶），再用 Kano 分析（區分必備與加分的需求），分別整理求職端與企業端的需求，畫出打工徵才的完整顧客旅程。結果發現，兩邊的痛點指向同一個斷點：求職者常常忘記有約，面試當天爽約；企業約好面試後，也常常被放鳥。</p>
 <p>以企業端為例，我把訪談整理成顧客旅程地圖：快餐店老闆阿甘用打工趣免費徵才，從搜尋、註冊、刊登職缺到收到應徵都還算順利；情緒的最低點落在兩個接觸點：第一次面試就被放鳥，以及錄取的人做了兩天就離職。前者是旅程中最大的體驗缺口，也成為我們後來選定要解的題目。</p>
-<figure><img src="img/chick-journey.webp" alt="打工趣企業免費徵才的顧客旅程地圖" width="2880" height="1917" style="border-radius:12px" loading="lazy"><figcaption>競品用戶顧客旅程地圖（企業端）：情緒最低點落在「首次人才面試」與「人才離職」</figcaption></figure>
+<figure><img decoding="async" src="img/chick-journey.webp" srcset="img/sm/chick-journey.webp 1440w, img/chick-journey.webp 2880w" sizes="(max-width:900px) 94vw, 960px" alt="打工趣企業免費徵才的顧客旅程地圖" width="2880" height="1917" style="border-radius:12px" loading="lazy"><figcaption>競品用戶顧客旅程地圖（企業端）：情緒最低點落在「首次人才面試」與「人才離職」</figcaption></figure>
 <h4>狩野分析：兩端最在意的，都是約面試前後的溝通</h4>
 <p>為了確認哪些功能真正影響滿意度，我在專案啟動前也針對 518 找打工的用戶做了狩野分析（Kano Model，依「有這個功能」與「沒有這個功能」時的感受，把功能分成必要、一維、魅力、無差異四類）。對象是半年內有刊登職缺的雇主，以及 16–25 歲、有應徵紀錄的大專院校求職者，共回收雇主 62 份、求職者 392 份有效問卷。</p>
 <div class="kano"><figure><figcaption class="kano-t">求職者（392 份）</figcaption><svg class="kano-svg" viewBox="0 0 440 400" role="img" aria-label="求職者狩野分析分布圖"><rect x="210" y="16" width="214" height="191" class="kq-o"/><rect x="44" y="16" width="380" height="340" class="kq-box"/><line x1="210" y1="16" x2="210" y2="356" class="kq-mid"/><line x1="44" y1="207" x2="424" y2="207" class="kq-mid"/><text x="416" y="34" text-anchor="end" class="kq-lo">一維品質（優先優化）</text><text x="52" y="34" text-anchor="start" class="kq-l">魅力品質</text><text x="416" y="348" text-anchor="end" class="kq-l">必要品質</text><text x="52" y="348" text-anchor="start" class="kq-l">無差異</text><text x="234.0" y="386" text-anchor="middle" class="kq-ax">沒有這個功能時的不滿意度 →</text><text transform="translate(16 186.0) rotate(-90)" text-anchor="middle" class="kq-ax">有這個功能時的滿意度 →</text><g class="kd"><circle cx="253.0" cy="105.2" r="11"/><text x="253.0" y="109.2" text-anchor="middle">1</text></g><g class="kd"><circle cx="181.8" cy="130.7" r="11"/><text x="181.8" y="134.7" text-anchor="middle">5</text></g><g class="kd"><circle cx="229.3" cy="177.5" r="11"/><text x="229.3" y="181.5" text-anchor="middle">6</text></g><g class="kd"><circle cx="153.2" cy="152.0" r="11"/><text x="153.2" y="156.0" text-anchor="middle">7</text></g><g class="kd"><circle cx="291.0" cy="305.0" r="11"/><text x="291.0" y="309.0" text-anchor="middle">8</text></g><g class="kd"><circle cx="96.3" cy="130.7" r="11"/><text x="96.3" y="134.7" text-anchor="middle">9</text></g><g class="kd"><circle cx="91.5" cy="326.2" r="11"/><text x="91.5" y="330.2" text-anchor="middle">10</text></g><g class="kd on"><circle cx="272.0" cy="130.7" r="11"/><text x="272.0" y="134.7" text-anchor="middle">2</text></g><g class="kd on"><circle cx="224.5" cy="118.0" r="11"/><text x="224.5" y="122.0" text-anchor="middle">3</text></g><g class="kd on"><circle cx="234.0" cy="143.5" r="11"/><text x="234.0" y="147.5" text-anchor="middle">4</text></g></svg><ol class="kano-lg"><li><span>1</span>地圖找附近職缺</li><li class=on><span>2</span>已應徵職缺列表</li><li class=on><span>3</span>與雇主即時詢問</li><li class=on><span>4</span>面試通知推播</li><li><span>5</span>熱門關鍵字搜尋</li><li><span>6</span>每日職缺配對推播</li><li><span>7</span>收藏職缺</li><li><span>8</span>簡訊驗證手機</li><li><span>9</span>自選排班時段</li><li><span>10</span>兩週未登入自動關閉履歷</li></ol></figure><figure><figcaption class="kano-t">雇主（62 份）</figcaption><svg class="kano-svg" viewBox="0 0 440 400" role="img" aria-label="雇主狩野分析分布圖"><rect x="210" y="16" width="214" height="191" class="kq-o"/><rect x="44" y="16" width="380" height="340" class="kq-box"/><line x1="210" y1="16" x2="210" y2="356" class="kq-mid"/><line x1="44" y1="207" x2="424" y2="207" class="kq-mid"/><text x="416" y="34" text-anchor="end" class="kq-lo">一維品質（優先優化）</text><text x="52" y="34" text-anchor="start" class="kq-l">魅力品質</text><text x="416" y="348" text-anchor="end" class="kq-l">必要品質</text><text x="52" y="348" text-anchor="start" class="kq-l">無差異</text><text x="234.0" y="386" text-anchor="middle" class="kq-ax">沒有這個功能時的不滿意度 →</text><text transform="translate(16 186.0) rotate(-90)" text-anchor="middle" class="kq-ax">有這個功能時的滿意度 →</text><g class="kd"><circle cx="238.8" cy="84.0" r="11"/><text x="238.8" y="88.0" text-anchor="middle">3</text></g><g class="kd"><circle cx="305.2" cy="198.8" r="11"/><text x="305.2" y="202.8" text-anchor="middle">4</text></g><g class="kd"><circle cx="181.8" cy="113.8" r="11"/><text x="181.8" y="117.8" text-anchor="middle">5</text></g><g class="kd"><circle cx="191.3" cy="130.7" r="11"/><text x="191.3" y="134.7" text-anchor="middle">6</text></g><g class="kd"><circle cx="243.5" cy="249.8" r="11"/><text x="243.5" y="253.8" text-anchor="middle">8</text></g><g class="kd"><circle cx="158.0" cy="220.0" r="11"/><text x="158.0" y="224.0" text-anchor="middle">9</text></g><g class="kd"><circle cx="191.3" cy="254.0" r="11"/><text x="191.3" y="258.0" text-anchor="middle">10</text></g><g class="kd on"><circle cx="381.2" cy="147.7" r="11"/><text x="381.2" y="151.7" text-anchor="middle">1</text></g><g class="kd on"><circle cx="348.0" cy="130.7" r="11"/><text x="348.0" y="134.7" text-anchor="middle">2</text></g><g class="kd on"><circle cx="238.8" cy="198.8" r="11"/><text x="238.8" y="202.8" text-anchor="middle">7</text></g></svg><ol class="kano-lg"><li class=on><span>1</span>與求職者即時詢問</li><li class=on><span>2</span>已應徵者履歷列表</li><li><span>3</span>線上刊登職缺</li><li><span>4</span>雇主認證</li><li><span>5</span>主動搜尋人才</li><li><span>6</span>職缺置頂</li><li class=on><span>7</span>應徵即時推播</li><li><span>8</span>每日人才配對推播</li><li><span>9</span>職缺有效期限設定</li><li><span>10</span>到期職缺自動下架</li></ol></figure></div>
 <p class="kano-k"><span class="kd-on-dot"></span>紫色＝約面試前後的溝通與進度功能</p>
 <p>兩端的「一維品質」（做得好就加分、沒做好就扣分）高度重疊：「即時線上詢問」都在最前段，求職者也特別在意面試通知與應徵進度，雇主則在意應徵者履歷與應徵推播。也就是說，滿意度起伏最大的地方不在找職缺，而在約好面試前後，雙方能不能順利聯繫、掌握進度；這段資訊一斷，就容易忘記赴約、臨時放鳥。另一方面，「兩週未登入自動關閉履歷」這類強制規則，求職者幾乎無感，再結合實際用戶訪談的內容，我協助團隊收斂出以下洞察結論。</p>
-<figure><img src="img/chick2.webp" alt="關鍵洞察：人才媒合的雙向對話" style="border-radius:12px" loading="lazy"></figure>
+<figure><img decoding="async" src="img/chick2.webp" srcset="img/sm/chick2.webp 1440w, img/chick2.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="關鍵洞察：人才媒合的雙向對話" style="border-radius:12px" loading="lazy"></figure>
 <h3>決策二：只解一題，而且是兩邊都有感的那一題</h3>
 <p>企業端還有另一個大問題：服務業流動率高，兼職員工常常到職幾天就離職。我和團隊評估後，決議先解「面試放鳥」，因為它發生在旅程更前段，兩邊都有感，也比較能在一季內驗證成果；到職後的留存，則放到後面處理。</p>
 </section>
@@ -1645,10 +1647,10 @@ html.l-en .cvs-sum{max-width:none}
 <tr><td>分級懲罰</td><td>第 1 次警告，第 2 次停權 30 天，第 3 次永久停權</td><td>給予改正機會，同時對累犯有嚇阻力</td></tr>
 <tr><td>申訴與獎勵</td><td>每個懲罰畫面都有「我是冤枉的」申訴入口；信用良好者的履歷顯示信用標章</td><td>避免誤判，也讓守信成為求職優勢</td></tr></tbody></table></div>
 <p>懲罰畫面刻意用小雞角色的插畫來傳達，規則說得清楚，又不會讓年輕用戶覺得被平台指責。</p>
-<figure><img src="img/chick8.webp" alt="放鳥警告、暫時停權與永久停權畫面" style="border-radius:12px" loading="lazy"></figure>
+<figure><img decoding="async" src="img/chick8.webp" srcset="img/sm/chick8.webp 1440w, img/chick8.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="放鳥警告、暫時停權與永久停權畫面" style="border-radius:12px" loading="lazy"></figure>
 <h3>團隊分工</h3>
 <p>專案由四人協作。我當時擔任設計主管，負責 UX 前期研調（使用者訪談、Kano 分析、顧客旅程）與設計決策的討論；企劃負責規則與流程規格，介面設計負責聊天室內的面試卡片與各種狀態，角色設計負責守則與懲罰畫面的插畫。</p>
-<div class="two"><img src="img/chick5.webp" alt="面試邀約對話流程" style="border-radius:12px" loading="lazy"><img src="img/chick6.webp" alt="當日面試提醒與取消面試" style="border-radius:12px" loading="lazy"></div>
+<div class="two"><img decoding="async" src="img/chick5.webp" srcset="img/sm/chick5.webp 1440w, img/chick5.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="面試邀約對話流程" style="border-radius:12px" loading="lazy"><img decoding="async" src="img/chick6.webp" srcset="img/sm/chick6.webp 1440w, img/chick6.webp 2000w" sizes="(max-width:900px) 94vw, 960px" alt="當日面試提醒與取消面試" style="border-radius:12px" loading="lazy"></div>
 </section>
 <section>
 <h2>結果</h2>
@@ -1656,7 +1658,7 @@ html.l-en .cvs-sum{max-width:none}
 <li>後續也陸續延伸出「約上工」「安心回報」「即時任務」「線上家教」等功能，目標都是提升到職率。</li>
 </ul>
 <h3>2022 iF Design Award：傳達設計類獲獎</h3>
-<div class="ifa-hd"><img src="img/chick-if.webp" alt="小雞上工獲得 2022 iF Design Award" width="1408" height="792" loading="lazy"><div><p>小雞上工在 3 年內成為全台最大的兼職打工平台。2022 年以「5 大特色服務設計」獲得 iF Design Award 傳達設計類（Communication Design），參賽送審圖片的設計與內容決策由我協助指導。</p><p class="ifa-note">本頁的放鳥信用機制，就是獲獎五大特色中的「打工信用機制」。</p></div></div>
+<div class="ifa-hd"><img decoding="async" src="img/chick-if.webp" alt="小雞上工獲得 2022 iF Design Award" width="1408" height="792" loading="lazy"><div><p>小雞上工在 3 年內成為全台最大的兼職打工平台。2022 年以「5 大特色服務設計」獲得 iF Design Award 傳達設計類（Communication Design），參賽送審圖片的設計與內容決策由我協助指導。</p><p class="ifa-note">本頁的放鳥信用機制，就是獲獎五大特色中的「打工信用機制」。</p></div></div>
 <div class="ifa"><div class="ifa-c on"><span class="ifa-tag">本頁專案</span><b>打工信用機制</b><i>Job Seeker Credits</i><p>建立雙向的信用評價，強化雇主與求職者之間的信任，改善臨時工容易放鳥、資訊不對稱的問題。</p></div><div class="ifa-c"><b>安心回報</b><i>Safety Reporting</i><p>針對學生缺乏社會經驗的痛點，設計面試與工作的安全回報機制，降低求職風險。</p></div><div class="ifa-c"><b>即時任務</b><i>Instant Task</i><p>打破雇主與求職者的角色區隔，每位用戶都能發案與接案；疫情期間也帶出代購防疫物資、遠端伴讀等臨時商機。</p></div><div class="ifa-c"><b>集點商城</b><i>Point Systems</i><p>結合任務與獎勵機制，累積點數兌換商品，提升學生使用平台的黏著度與樂趣。</p></div><div class="ifa-c"><b>遊戲社交</b><i>Social Games</i><p>融入社群互動與遊戲化體驗（如專屬社群「雞地台」），讓找打工不只是投遞履歷。</p></div></div>
 
 <div class="note"><b>延續到產品營運的思路</b>：雙邊平台的信任問題，不能只靠懲罰，還需要一套有預防、有紀錄、可以申訴的制度。後來在出任務設計專家分級與派發規則時，我也延續了同樣的思路。</div>
@@ -1680,7 +1682,7 @@ html.l-en .cvs-sum{max-width:none}
 <section>
 
 <div class="case-meta"><p>2020.12 – 2021.01（同時執行其他專案）｜求職平台｜負責角色：設計主管，負責品牌識別與網頁設計，並與 Yu-Ting Lin 共同擔任設計指導；首頁與品牌頁的資訊架構和介面設計親自執行。第二階段領導設計團隊推動 App 與 Web 產品介面的整體 Rebranding，並負責 Logotype 重塑。</p><ul class="credits" aria-label="團隊分工"><li><span>角色設計</span>Chamin Lin</li><li><span>前端工程</span>Only Liang、Yu-Jhen Yang</li><li><span>後端工程</span>John Chen</li><li><span>網頁動態視覺</span>Only Liang</li><li><span>社群視覺</span>Yu-Ting Lin、Chamin Lin</li><li><span>App 設計</span>Yu-Ting Lin、Gin Wu</li></ul></div>
-<img src="img/bear.webp" alt="518 熊班" style="border-radius:12px;margin:6px 0 4px" loading="lazy">
+<img decoding="async" src="img/bear.webp" srcset="img/sm/bear.webp 1440w, img/bear.webp 2880w" sizes="(max-width:900px) 94vw, 960px" alt="518 熊班" style="border-radius:12px;margin:6px 0 4px" loading="lazy">
 <div class="scale-bar"><b>產品至今規模</b><span>日均流量約 4.6 萬（網站 2.6 萬＋App 活躍 2.0 萬）</span><span>日均營收約 NT$20 萬</span><span>日均新註冊約 435 人</span></div>
 <h2>背景與商業問題</h2>
 <p>518 人力銀行經營了大約十年，產品數據顯示，服務業基層職缺的招募需求持續成長。因此公司在 2020 年決定，從綜合型求職平台轉向服務業垂直市場，更名為「518 熊班」，並推動品牌年輕化。為了配合電視、Google、Facebook、Dcard 的廣告檔期，新品牌必須在 20 個工作天內完成上線。</p>
@@ -1689,51 +1691,51 @@ html.l-en .cvs-sum{max-width:none}
 <h2>第一階段：品牌重塑與首頁改版</h2>
 <h3>決策一：用一個關鍵字收斂品牌方向</h3>
 <p>我和團隊從「找工作」開始發想關鍵字，最後收斂到「連結」：用一個圓代表企業和求職者的媒合，再拆成兩個半圓，用流動和變形表現雙方找到適合的位置。這個概念也同時決定了品牌的基底風格（撞色、幾何）與網站的視覺元素。</p>
-<figure><img src="img/bear6.webp" alt="品牌關鍵字發想：連結" style="border-radius:12px" loading="lazy"></figure>
+<figure><img decoding="async" src="img/bear6.webp" srcset="img/sm/bear6.webp 1440w, img/bear6.webp 2879w" sizes="(max-width:900px) 94vw, 960px" alt="品牌關鍵字發想：連結" style="border-radius:12px" loading="lazy"></figure>
 <h3>決策二：用矩陣把「感覺」收斂成品牌共識</h3>
 <p>因為品牌名稱是 518 熊班，營運主管希望 IP 角色帶有熊的元素。但角色設計很容易陷入「第一眼喜不喜歡」的爭論，為了避免這種情況，我帶領團隊先用兩張 moodboard 矩陣對齊方向：圖像感受矩陣（成熟專業 ↔ 童趣玩心、帥氣 ↔ 可愛）與圖像應用矩陣（辨識度 × 複用性）。大家先在矩陣上標出期望的方向，視覺設計師再依這個範圍發展熊的角色，討論就能從個人喜好，回到「品牌想傳達什麼印象」。</p>
-<figure><img src="img/bear3.webp" alt="圖像感受矩陣與圖像應用矩陣" style="border-radius:12px" loading="lazy"></figure>
+<figure><img decoding="async" src="img/bear3.webp" srcset="img/sm/bear3.webp 1440w, img/bear3.webp 2880w" sizes="(max-width:900px) 94vw, 960px" alt="圖像感受矩陣與圖像應用矩陣" style="border-radius:12px" loading="lazy"></figure>
 <h3>決策三：調整開發流程，讓設計與開發同步進行</h3>
 <p>只有約 20 個工作天，同時還有其他專案在進行，如果照「設計全部完成再交付」的流程，一定來不及。所以我向工程團隊提議調整流程，討論後決議先依網頁的概略結構開始切版，設計細節再同步補上。實際時程為：風格定義與資訊架構 3 天 → PC 與手機版精稿 5 天 → RWD 交付 2 天 → 前端切版 3 天 → 後端開發 3 天 → 測試驗收 4 天。</p>
-<figure><img src="img/bear5.webp" alt="設計與開發並行時程" style="border-radius:12px" loading="lazy"></figure>
+<figure><img decoding="async" src="img/bear5.webp" srcset="img/sm/bear5.webp 1440w, img/bear5.webp 2880w" sizes="(max-width:900px) 94vw, 960px" alt="設計與開發並行時程" style="border-radius:12px" loading="lazy"></figure>
 <h3>決策四：首頁從「入口網站」改成「搜尋優先」</h3>
-<figure><img src="img/bear2.webp" alt="2019 年版本首頁" style="display:block;width:100%;height:auto;border-radius:12px" loading="lazy"></figure>
+<figure><img decoding="async" src="img/bear2.webp" srcset="img/sm/bear2.webp 1440w, img/bear2.webp 2880w" sizes="(max-width:900px) 94vw, 960px" alt="2019 年版本首頁" style="display:block;width:100%;height:auto;border-radius:12px" loading="lazy"></figure>
 <p>2019 年的舊首頁資訊密集、入口很多。改版後，我們把資訊架構重新聚焦在「找工作」：</p>
 <ul><li>第一屏只保留工作地區、職務類別和搜尋欄，讓求職者可以馬上開始找工作。</li>
 <li>保留主視覺廣告版位，行銷檔期可以直接更換背景。</li>
 <li>直接列出服務業職類和職缺數，並加上地圖找工作、新鮮人專區、快速填履歷的入口。</li>
 <li>改成 RWD，優化手機瀏覽體驗，也兼顧 SEO 和新品牌的第一印象。</li></ul>
-<figure><div class="shot"><div class="bar"><i></i><i></i><i></i>2020年新版首頁｜資訊架構說明</div><div class="sc"><img src="img/bear8.webp" alt="首頁資訊架構說明" loading="lazy"></div></div></figure>
+<figure><div class="shot"><div class="bar"><i></i><i></i><i></i>2020年新版首頁｜資訊架構說明</div><div class="sc"><img decoding="async" src="img/bear8.webp" srcset="img/sm/bear8.webp 1440w, img/bear8.webp 2880w" sizes="(max-width:900px) 94vw, 960px" alt="首頁資訊架構說明" loading="lazy"></div></div></figure>
 <h3>決策五：用色彩、Logotype 與 IP 角色，拉高品牌辨識度</h3>
 <p>我們希望使用者打開產品，第一眼就能認出 518 熊班，同時兼顧翻新的完整度。所以我們在介面中加入 IP 角色「班班」引導操作，Slogan 定為「找工作很簡單」。</p>
-<figure><img src="img/rb-ip.webp" alt="518 熊班字標、Slogan「找工作很簡單」與 IP 角色班班" width="2800" height="1520" style="border-radius:12px" loading="lazy"></figure>
+<figure><img decoding="async" src="img/rb-ip.webp" srcset="img/sm/rb-ip.webp 1440w, img/rb-ip.webp 2800w" sizes="(max-width:900px) 94vw, 960px" alt="518 熊班字標、Slogan「找工作很簡單」與 IP 角色班班" width="2800" height="1520" style="border-radius:12px" loading="lazy"></figure>
 <h4>Logotype 重塑</h4>
 <p>新版 Logotype 由我設計。基於當時的營運考量，品牌識別需要保留原本 518 人力銀行的「518」數字，所以我把字標放在同一套比例格線上重新繪製，統一 14° 斜角與圓角規格，讓「518」與「熊班」的筆畫調性一致，在小尺寸的介面中也清楚好認。</p>
-<figure><img src="img/rb-logo.webp" alt="518 熊班標準字比例設計（Logotype Ratio）" width="2800" height="1427" style="border-radius:12px" loading="lazy"></figure>
+<figure><img decoding="async" src="img/rb-logo.webp" srcset="img/sm/rb-logo.webp 1440w, img/rb-logo.webp 2800w" sizes="(max-width:900px) 94vw, 960px" alt="518 熊班標準字比例設計（Logotype Ratio）" width="2800" height="1427" style="border-radius:12px" loading="lazy"></figure>
 <h4>社群應用：Instagram 視覺版型</h4>
 <p>除了 Web 與 App 的品牌翻新，我們也同步迭代了 Instagram 的視覺版型，讓社群貼文和產品維持一致的品牌印象。社群經營同樣以年輕化為主要方向：建立漫畫單元，並簡化原本厚重的資訊，讓貼文更容易閱讀；同時嘗試替 IP 角色「班班」設計更多表情、姿勢與服裝，未來也能延伸到產品端使用。</p>
-<figure><img src="img/bear-ig.webp" alt="518 熊班 Instagram 貼文視覺版型：人物專訪、漫畫單元與班班角色延伸" width="2880" height="4528" style="border-radius:12px" loading="lazy"></figure>
+<figure><img decoding="async" src="img/bear-ig.webp" srcset="img/sm/bear-ig.webp 1440w, img/bear-ig.webp 2880w" sizes="(max-width:900px) 94vw, 960px" alt="518 熊班 Instagram 貼文視覺版型：人物專訪、漫畫單元與班班角色延伸" width="2880" height="4528" style="border-radius:12px" loading="lazy"></figure>
 </section>
 <section>
 <h2>第二階段：App 與 Web 介面全面翻新</h2>
 <div class="case-meta"><p>品牌更名上線後，App 與 Web 的介面仍沿用人力銀行時期的樣式：缺乏統一規範、顏色過多、頁面層級混亂，使用者容易誤解操作，品牌印象也停留在「傳統人力銀行」。因此我帶領設計團隊，從頁面框架到視覺表現，啟動產品介面的整體翻新。</p><ul class="credits" aria-label="第二階段團隊分工"><li><span>設計指導</span>Enther Wu、Yu-Ting Lin</li><li><span>品牌識別</span>Enther Wu</li><li><span>產品介面設計</span>Gin Wu、Ru Chen</li><li><span>前端設計與開發</span>Ru Chen</li><li><span>專案編整</span>Gin Wu、Ru Chen</li></ul></div>
-<figure><img src="img/rb-hero.webp" alt="518 熊班 App 與 Web 產品介面翻新" width="2880" height="1995" style="border-radius:12px" loading="lazy"></figure>
+<figure><img decoding="async" src="img/rb-hero.webp" srcset="img/sm/rb-hero.webp 1440w, img/rb-hero.webp 2880w" sizes="(max-width:900px) 94vw, 960px" alt="518 熊班 App 與 Web 產品介面翻新" width="2880" height="1995" style="border-radius:12px" loading="lazy"></figure>
 <h3>設計目標：用色彩、Logo 與 IP 強化品牌感</h3>
 <p>第二階段的目標，是讓新品牌真正落到產品介面上。我們綜合運用色彩、Logo 與 IP 角色，強化 518 熊班與產品介面之間的關聯，提升品牌辨識度，也追求翻新的完整度。</p>
-<figure><img src="img/rb2-goal.webp" alt="設計目標：強化品牌感，提升品牌辨識度與翻新完整度" width="2880" height="1614" style="border-radius:12px" loading="lazy"></figure>
+<figure><img decoding="async" src="img/rb2-goal.webp" srcset="img/sm/rb2-goal.webp 1440w, img/rb2-goal.webp 2880w" sizes="(max-width:900px) 94vw, 960px" alt="設計目標：強化品牌感，提升品牌辨識度與翻新完整度" width="2880" height="1614" style="border-radius:12px" loading="lazy"></figure>
 <h3>設計挑戰：先盤點產品問題</h3>
 <p>對照舊版介面，問題主要來自兩個地方：資訊樣式使用不當，以及用色過多，造成操作引導不清楚；整體介面偏老舊，也讓品牌印象停留在傳統人力銀行。因此這次翻新聚焦在框架層與表現層。</p>
-<figure><img src="img/rb2-challenge.webp" alt="設計挑戰：舊版產品介面問題梳理" width="2880" height="1763" style="border-radius:12px" loading="lazy"></figure>
+<figure><img decoding="async" src="img/rb2-challenge.webp" srcset="img/sm/rb2-challenge.webp 1440w, img/rb2-challenge.webp 2880w" sizes="(max-width:900px) 94vw, 960px" alt="設計挑戰：舊版產品介面問題梳理" width="2880" height="1763" style="border-radius:12px" loading="lazy"></figure>
 <h3>從設計機會點，收斂出四個執行方向</h3>
 <p>從這些問題中，我們整理出頁面層級混亂、缺乏樣式規範、留白過少、視覺風格老舊、無用色規範等設計機會點，再依問題提出解決方案，排出四大執行方向：扁平化的風格、一致的品牌主色、高覆用的設計系統，以及親切的品牌形象。</p>
-<figure><img src="img/rb2-insight.webp" alt="洞察設計機會點與四大執行目標" width="2880" height="2557" style="border-radius:12px" loading="lazy"></figure>
+<figure><img decoding="async" src="img/rb2-insight.webp" srcset="img/sm/rb2-insight.webp 1440w, img/rb2-insight.webp 2880w" sizes="(max-width:900px) 94vw, 960px" alt="洞察設計機會點與四大執行目標" width="2880" height="2557" style="border-radius:12px" loading="lazy"></figure>
 <h3>推進方式：一邊盤點、一邊開發</h3>
 <p>專案依「設計提案 → 視覺定義 → 盤點頁面 → 開發執行」四個步驟推進。產品已經迭代十幾年，考量開發時程，無法全部打掉重練，只能一邊製作、一邊盤點頁面。設計端準備了換色原則對照表與頁面比對示意圖，讓工程可以依規則替換。開發過程中，我們也持續維護基礎的 UI Component，確保 Web 與 App 跨裝置的一致性。</p>
-<figure><img src="img/rb2-process.webp" alt="設計過程：四個設計步驟" width="2880" height="1301" style="border-radius:12px" loading="lazy"></figure>
+<figure><img decoding="async" src="img/rb2-process.webp" srcset="img/sm/rb2-process.webp 1440w, img/rb2-process.webp 2880w" sizes="(max-width:900px) 94vw, 960px" alt="設計過程：四個設計步驟" width="2880" height="1301" style="border-radius:12px" loading="lazy"></figure>
 <h3>設計系統：讓 App 與 Web 用同一套語言</h3>
 <p>我們先定義主色、輔色、中和色與功能用色，再依原子設計（Atomic Design，由小元件逐層組成頁面）的觀念，建立 App 與 Web 共用的基礎元件庫，涵蓋字級、表單、按鈕、彈窗、Icon，以及空狀態和彈窗使用的班班插圖。</p>
-<figure><img src="img/rb-ds.webp" alt="設計系統：色彩、按鈕、Icon、空狀態插圖" width="2880" height="1979" style="border-radius:12px" loading="lazy"></figure>
-<figure><figcaption class="big-cap">翻新總頁數超過 600 頁</figcaption><img src="img/rb-ui.webp" alt="翻新後的 App 與 Web 介面" width="2880" height="2990" style="border-radius:12px" loading="lazy"></figure>
+<figure><img decoding="async" src="img/rb-ds.webp" srcset="img/sm/rb-ds.webp 1440w, img/rb-ds.webp 2880w" sizes="(max-width:900px) 94vw, 960px" alt="設計系統：色彩、按鈕、Icon、空狀態插圖" width="2880" height="1979" style="border-radius:12px" loading="lazy"></figure>
+<figure><figcaption class="big-cap">翻新總頁數超過 600 頁</figcaption><img decoding="async" src="img/rb-ui.webp" srcset="img/sm/rb-ui.webp 1440w, img/rb-ui.webp 2880w" sizes="(max-width:900px) 94vw, 960px" alt="翻新後的 App 與 Web 介面" width="2880" height="2990" style="border-radius:12px" loading="lazy"></figure>
 </section>
 <section>
 <h2>結果</h2>
@@ -1757,7 +1759,7 @@ html.l-en .cvs-sum{max-width:none}
 <p class="cvs-ti">產品營運｜商業化思考 × 數據價值洞見</p></div>
 <p class="cvs-sum">11 年 B2B2C 軟體平台產品設計與營運經驗，近三年擔任出任務 Tasker 產品營運副理，<br class="sum-br">擅長用戶訪談、策略導入、AI 應用、利害關係人溝通，帶領產品服務完成商業模式轉型。</p>
 </div>
-<img class="cvs-av" src="img/avatar.jpg" alt="" width="320" height="320">
+<img decoding="async" class="cvs-av" src="img/avatar.jpg" alt="" width="320" height="320">
 </header>
 
 
@@ -1939,17 +1941,17 @@ document.getElementById("toTop")?.addEventListener("click",e=>{e.preventDefault(
   const tick=t=>{const k=Math.min(1,(t-t0)/dur),e=1-Math.pow(1-k,3);b.textContent=pre+fmt(end*e,dec,comma)+post;if(k<1)requestAnimationFrame(tick);else b.textContent=txt};
   requestAnimationFrame(tick);
  };
- const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const el=e.target;el.classList.add("in");io.unobserve(el);}},{rootMargin:"0px 0px -8% 0px",threshold:.08});
+ const io=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)continue;const el=e.target;el.classList.add("in");io.unobserve(el);}},{rootMargin:"0px 0px 12% 0px",threshold:0});
  for(const el of els){
   const sib=el.parentElement?[...el.parentElement.children].filter(c=>c.matches(sel)):[el];
   const i=Math.max(0,sib.indexOf(el));
-  if(el.matches(".kpis>div,.cards>*,.steps>div,.skills>div"))el.style.setProperty("--d",(Math.min(i,8)*0.08)+"s");
+  if(el.matches(".kpis>div,.cards>*,.steps>div,.skills>div"))el.style.setProperty("--d",(Math.min(i,6)*0.05)+"s");
   el.classList.add("rv");io.observe(el);
  }
  for(const el of inner)io.observe(el);
  /* replay entrance when switching views */
  window.addEventListener("hashchange",()=>{const v=document.querySelector(".view.on");if(!v)return;
-  v.querySelectorAll(".case-hd>*,.hero>div>*,.hero>.inst,.hero-h1 span").forEach(x=>{x.style.animation="none";x.offsetWidth;x.style.animation=""})});
+  const xs=v.querySelectorAll(".case-hd>*,.hero>div>*,.hero>.inst,.hero-h1 span");xs.forEach(x=>{x.style.animation="none"});void v.offsetWidth;xs.forEach(x=>{x.style.animation=""})});
 })();
 }
 </script>
