@@ -550,7 +550,7 @@ footer#home-contact .contact-links a.explore-link:is(:hover,:focus-visible)::aft
  #home-profile .inst.cv .r .w,#home-profile .inst.cv .r .t b{font-weight:400;color:#344970!important}
 }
 
-@media screen and (min-width:961px){
+@media screen{
  html:not(.l-en) #home-cases .card:is(.feat,[href="#chickpt"],[href="#bear"]) h3{
   white-space:pre-line;
  }
