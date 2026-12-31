@@ -1,0 +1,16 @@
+@media screen and (forced-colors:none){
+  html,body *{scrollbar-width:thin;scrollbar-color:#3856ac #e7eeff}
+  @supports selector(::-webkit-scrollbar){
+    html,body *{scrollbar-width:auto;scrollbar-color:auto}
+    ::-webkit-scrollbar{width:7px;height:7px}
+    ::-webkit-scrollbar-track{background:#e7eeff;border-radius:20px}
+    ::-webkit-scrollbar-thumb{background:#3856ac;border-radius:20px}
+    ::-webkit-scrollbar-thumb:hover{background:#293f87}
+    ::-webkit-scrollbar-corner{background:transparent}
+    body .scale-bar::-webkit-scrollbar{display:block}
+  }
+}
+#home-cases .ptl-sc{scrollbar-width:none}
+#home-cases .ptl-sc::-webkit-scrollbar{display:none;width:0;height:0}
+#home-cases .ptl-sc:focus-visible{outline:2px solid #3856ac;outline-offset:2px}
+.timeline-scroll{display:none!important}

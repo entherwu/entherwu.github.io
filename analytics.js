@@ -51,7 +51,9 @@
     /* utm 參數只放在第一次瀏覽，供 GA4 判斷來源 */
     var base = location.origin + '/', qs = first ? location.search : '';
     if (isPaper) return { url: base + 'whitepaper.html' + qs, title: '白皮書全文' };
-    var h = location.hash.slice(1), known = Object.prototype.hasOwnProperty.call(PAGES, h);
+    var h = location.hash.slice(1);
+    if (h === 'design') h = 'chickpt'; /* 舊連結 #design 會轉到小雞上工，這裡先算成同一頁 */
+    var known = Object.prototype.hasOwnProperty.call(PAGES, h);
     return { url: base + (known ? h : '') + qs, title: known ? PAGES[h] : '首頁' };
   }
 
@@ -71,6 +73,13 @@
     set: function (v) { td.set.call(document, v); }
   });
 
+  /* 切換中英文會重新載入同一頁，不應多算一次瀏覽：
+     切換前留下記號，載入後先暫停送出，等 GA4 自動的那次 page_view 過去再恢復。 */
+  var LANG = 'ew-lang-switch', off = 'ga-disable-' + ID, switched = false;
+  try { switched = sessionStorage.getItem(LANG) === '1'; sessionStorage.removeItem(LANG); } catch (e) {}
+  if (switched) window[off] = true;
+  function resume() { window[off] = false; }
+
   gtag('js', new Date());
   gtag('set', { page_location: page.url, page_title: page.title });
   gtag('config', ID);
@@ -78,6 +87,7 @@
   window.addEventListener('hashchange', function () {
     var next = current(false);
     if (next.title === page.title) return;
+    resume();
     var from = page.url;
     gtag('event', 'user_engagement'); /* 先結算停留時間，才會記在離開的那一頁 */
     page = next;
@@ -88,6 +98,7 @@
   document.addEventListener('click', function (e) {
     var t = e.target.closest && e.target.closest('a,button');
     if (!t) return;
+    if (t.matches('.lang-sw')) { try { sessionStorage.setItem(LANG, '1'); } catch (x) {} return; }
     /* 下載履歷由 GA4 內建的 file_download 事件記錄 */
     if (t.id === 'cvBrowserPrint') gtag('event', 'resume_print');
     else if (t.matches('.wp-open,.wp-full')) gtag('event', 'whitepaper_open');
@@ -96,5 +107,6 @@
   var s = document.createElement('script');
   s.async = true;
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ID;
+  if (switched) s.onload = s.onerror = function () { setTimeout(resume, 1000); };
   document.head.appendChild(s);
 })();

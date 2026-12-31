@@ -109,9 +109,9 @@
   }
   .eyebrow::before { content: ''; width: 22px; height: 1px; background: var(--red); }
 
-  .masthead h1 { font-size: clamp(30px, 4.2vw, 44px); font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+  .masthead h1 { font-size: clamp(25px, 3.44vw, 36px); font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
   .masthead p.sub {
-    max-width: 640px; margin: 18px 0 0; font-size: 16px; line-height: 1.75; color: var(--text-dim);
+    max-width: 640px; margin: 18px 0 0; font-size: 14px; line-height: 1.75; color: var(--text-dim);
   }
 
   .meta-row {
@@ -186,8 +186,8 @@
   /* ── inside the device: dashboard replica (fixed dark tokens) ── */
   .df-header { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 20px; }
   .df-brand { display: flex; align-items: center; gap: 10px; }
-  .df-brand .mark { font-size: 20px; }
-  .df-brand h4 { margin: 0; font-size: 15px; font-weight: 700; color: #fff; font-family: 'Geist', 'Noto Sans TC', sans-serif; }
+  .df-brand .mark { font-size: 18px; }
+  .df-brand h4 { margin: 0; font-size: 14px; font-weight: 700; color: #fff; font-family: 'Geist', 'Noto Sans TC', sans-serif; }
   .df-brand p { margin: 1px 0 0; font-size: 11px; color: #7C85A0; font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; }
   .df-status {
     font-size: 11px; font-weight: 600; color: #5FCB63; background: rgba(95,203,99,0.12);
@@ -232,7 +232,7 @@
   @media (max-width: 560px) { .df-kpis { grid-template-columns: repeat(2, 1fr); } }
   .df-kpi { background: #00112A; border: 1px solid #2C3659; border-radius: 12px; padding: 16px; }
   .df-kpi .label { font-size: 11px; color: #7C85A0; font-weight: 500; margin-bottom: 6px; }
-  .df-kpi .value { font-size: 22px; font-weight: 700; font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; }
+  .df-kpi .value { font-size: 18px; font-weight: 700; font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; }
   .df-kpi .sub { font-size: 10.5px; color: #7C85A0; margin-top: 4px; font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; }
 
   .df-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
@@ -244,7 +244,7 @@
   .df-card .rate-pair { display: flex; gap: 16px; }
   .df-card .rate-pair div { display: flex; flex-direction: column; align-items: flex-end; }
   .df-card .rate-pair span.k { font-size: 10.5px; color: #7C85A0; }
-  .df-card .rate-pair span.v { font-size: 16px; font-weight: 700; font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; }
+  .df-card .rate-pair span.v { font-size: 14px; font-weight: 700; font-family: 'Geist', 'Noto Sans TC', sans-serif; font-variant-numeric: tabular-nums; }
 
   .df-full { margin-bottom: 14px; }
   .df-table-wrap { overflow-x: auto; }
@@ -319,7 +319,7 @@
   }
   .foot { grid-template-columns: 1fr; }
   @media (max-width: 760px) { .foot { grid-template-columns: 1fr; gap: 28px; } }
-  .foot h3 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 10px; font-family: 'Geist', 'Noto Sans TC', sans-serif; }
+  .foot h3 { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 10px; font-family: 'Geist', 'Noto Sans TC', sans-serif; }
   .foot ul { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 9px; }
   .foot li { font-size: 13.5px; line-height: 1.7; color: var(--text-dim); padding-left: 16px; position: relative; }
   .foot li::before { content: '—'; position: absolute; left: 0; color: var(--line-2); }
@@ -339,7 +339,7 @@
     .shell { padding: 22px 12px 36px; }
     .eyebrow { font-size: 10px; letter-spacing: .08em; margin-bottom: 12px; }
     .eyebrow::before { width: 14px; }
-    .masthead h1 { font-size: 24px; }
+    .masthead h1 { font-size: 20px; }
     .masthead p.sub { font-size: 14px; line-height: 1.7; margin-top: 12px; }
     .meta-row { gap: 6px; margin-top: 18px; padding-top: 16px; }
     .chip { font-size: 11.5px; padding: 5px 10px; }
@@ -362,7 +362,7 @@
     .foot > *, .frame-wrap, .masthead { min-width: 0; }
     .foot-note-wrap p.small, .foot-note-wrap p.small * { white-space: normal !important; }
     .df-kpi { padding: 12px; }
-    .df-kpi .value { font-size: 18px; }
+    .df-kpi .value { font-size: 16px; }
     .df-card { padding: 14px 12px; }
     .df-card .card-head { flex-wrap: wrap; }
     .df-card .rate-pair { width: 100%; justify-content: flex-start; gap: 20px; }
@@ -378,7 +378,7 @@
     .foot li { font-size: 13px; }
     .foot-note-wrap p.small { white-space: normal; }
   }
-</style>
+</style><link rel="stylesheet" href="scrollbars.css?v=41">
 
 <div class="shell">
 
