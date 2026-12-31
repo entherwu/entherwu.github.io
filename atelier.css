@@ -615,3 +615,11 @@ header.top.over-footer::before{content:none}
 @media screen and (min-width:961px){
  #v-home h2[data-title]::before{font-size:clamp(72px,5.74vw,98px)}
 }
+
+/* Key results: outcome first, then the number, then the before/after */
+@media screen{
+#home-kpi .kpi-lede{max-width:none;margin:0 0 clamp(20px,2.4vw,32px);font-size:clamp(.875rem,1.2vw,1.25rem);line-height:1.75;color:#1d305f;text-wrap:pretty}
+#home-kpi .kpis em{display:block;margin-bottom:8px;font-style:normal;font-weight:600;font-size:16px;line-height:1.5;color:#1d305f}
+#home-kpi .kpis b,#home-kpi .kpis>div:first-child b{margin-bottom:8px;letter-spacing:normal;word-spacing:normal}
+#home-kpi .kpis span{display:block;line-height:1.6;text-wrap:pretty}
+}
