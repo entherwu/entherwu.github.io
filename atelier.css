@@ -238,7 +238,10 @@ body:has(#v-home.on) .atmos{background:linear-gradient(125deg,#ecedff,#cbdcff 63
  border-radius:50%;object-fit:cover;aspect-ratio:1
 }
 .atmos div{transform-origin:50% 0}
-#home-profile .hero .lede{animation:none!important;opacity:1!important;transform:none!important}
+/* About: heading, photo, intro, tags and timeline fade up together */
+.motion #v-home.on #home-profile .hero>div>*,.motion #v-home.on #home-profile .hero>.inst{animation:none!important}
+.motion #home-profile>.wrap.rise{opacity:0;transform:translateY(24px)}
+.motion #home-profile>.wrap.rise.in{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
 }
 @media screen{
 #home-profile .hero .lede{font-size:clamp(16px,1.32vw,22px);line-height:1.75}

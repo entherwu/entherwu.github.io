@@ -970,7 +970,7 @@ html.l-en .cvs-sum{max-width:none}
 .view .body section{content-visibility:auto;contain-intrinsic-size:auto 1400px}
 #v-home>.band:not(.hero-band),#v-home>.band.alt{content-visibility:auto;contain-intrinsic-size:auto 1100px}
 </style>
-<link rel="preload" href="mist-desktop.png" as="image" media="(orientation:landscape)"><link rel="preload" href="mist-mobile.png" as="image" media="(orientation:portrait)"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&amp;display=swap"><link rel="stylesheet" href="atelier.css?v=116"><link rel="stylesheet" href="scrollbars.css?v=41"><style>
+<link rel="preload" href="mist-desktop.png" as="image" media="(orientation:landscape)"><link rel="preload" href="mist-mobile.png" as="image" media="(orientation:portrait)"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@1,400&amp;display=swap"><link rel="stylesheet" href="atelier.css?v=117"><link rel="stylesheet" href="scrollbars.css?v=41"><style>
 #v-bear .traffic-short{display:none}
 @media screen and (max-width:768px){
   html:not(.l-en) #v-bear .traffic-full{display:none}
@@ -1973,7 +1973,9 @@ document.getElementById("toTop")?.addEventListener("click",e=>{e.preventDefault(
  if(reduce||!("IntersectionObserver" in window))return;
  document.documentElement.classList.add("motion");document.querySelectorAll(".fade-img").forEach(im=>{let d=0;const ok=()=>{if(d)return;d=1;requestAnimationFrame(()=>requestAnimationFrame(()=>im.classList.add("ok")))};if(im.complete&&im.naturalWidth)ok();else{im.addEventListener("load",()=>{(im.decode?im.decode():Promise.resolve()).catch(()=>{}).then(ok)},{once:true});im.addEventListener("error",ok,{once:true});setTimeout(ok,6000)}});{const av=document.querySelector(".avatar");if(av){let d=0;const ok=()=>{if(d)return;d=1;requestAnimationFrame(()=>av.classList.add("ok"))};if(av.complete&&av.naturalWidth)ok();else{av.addEventListener("load",()=>{(av.decode?av.decode():Promise.resolve()).catch(()=>{}).then(ok)},{once:true});av.addEventListener("error",ok,{once:true});setTimeout(ok,4000)}}}
  const sel=[".h2row",".band>.wrap>h2",".band>.wrap>.lede",".band>.wrap>.m-sub","#home-kpi .kpis>div",".body .kpis>div",".cards>*",".steps>div",".tl",".body section","#aboutgrid>div>h3",".skills>div","footer .wrap>div"].join(",");
- const all=[...document.querySelectorAll(sel)].filter(e=>!e.closest(".hero,.case-hd,.toc"));
+ const all=[...document.querySelectorAll(sel)].filter(e=>!e.closest(".hero,.case-hd,.toc,#home-profile"));
+ /* About enters as one block; replays only after the home view was hidden */
+ {const ab=document.querySelector("#home-profile>.wrap");if(ab){ab.classList.add("rise");new IntersectionObserver(es=>{const e=es[es.length-1];if(e.isIntersecting)ab.classList.add("in");else if(!ab.offsetHeight)ab.classList.remove("in")},{rootMargin:"0px 0px -12% 0px",threshold:0}).observe(ab)}}
  const set=new Set(all),nested=e=>{for(let p=e.parentElement;p;p=p.parentElement)if(set.has(p))return true;return false};
  const els=all.filter(e=>!nested(e)),inner=all.filter(e=>nested(e)&&e.matches(".kpis>div"));
  const fmt=(n,dec,comma)=>{let t=n.toFixed(dec);if(comma)t=t.replace(/\B(?=(\d{3})+(?!\d))/g,",");return t};
