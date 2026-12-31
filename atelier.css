@@ -602,3 +602,13 @@ header.top.over-footer::before{content:none}
  #home-profile .inst.cv{display:none}
  #home-kpi .kpis{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Up to 960px the opening line and every section title share one size (desktop keeps the larger opening). */
+@media screen and (max-width:960px){
+ #v-home{--title-size:min(clamp(50px,15.6vw,72px),16svh)}
+ #v-home #opening .signature,#v-home h2[data-title]::before{font-size:var(--title-size)}
+}
+/* Section titles never drop below the tablet size when the window gets wider. */
+@media screen and (min-width:961px){
+ #v-home h2[data-title]::before{font-size:clamp(72px,5.74vw,98px)}
+}
